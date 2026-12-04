@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOT Group — Turismo Municipal</title>
+<link rel="stylesheet" href="../sale/fonts/mot-fonts.css">
+<style>
+:root{
+  --ink:#141414; --ink2:#1e1e1e; --ink3:#2a2a2a;
+  --paper:#ecebe6; --paper2:#f6f5f1; --line:#d6d4cc;
+  --lime:#d9d918; --blue:#002aff; --forest:#203d2d; --forest2:#2f5a42;
+  --muted:#6b6a64; --muted-d:#a3a29b;
+  --W:1600px; --H:900px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0a0a0a}
+body{font-family:"Encode Sans",system-ui,sans-serif;color:var(--ink);background:#0a0a0a;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-stretch:100%}
+@page{size:1600px 900px;margin:0}
+.slide{width:var(--W);height:var(--H);position:relative;overflow:hidden;background:var(--paper);padding:84px 96px 76px;display:flex;flex-direction:column;margin:0 auto 24px;page-break-after:always;break-after:page}
+@media print{.slide{margin:0}html,body{background:none}}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.slide.forest{background:var(--forest);color:var(--paper)}
+.slide.light{background:var(--paper2)}
+.ic{width:1em;height:1em;flex:none}
+
+/* chrome */
+.top{position:absolute;left:96px;right:96px;top:34px;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dark .top,.forest .top,.photo .top{color:rgba(236,235,230,.62)}
+.top .pg{font-variant-numeric:tabular-nums}
+.top .brand{display:flex;align-items:center;gap:12px}
+.top .brand img{height:14px;filter:invert(1) brightness(.25)}
+.dark .top .brand img,.forest .top .brand img,.photo .top .brand img{filter:none;opacity:.8}
+
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:26px}
+.kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(217,217,24,.18)}
+.dark .kicker,.forest .kicker,.photo .kicker{color:var(--muted-d)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:60px;font-stretch:108%;max-width:1150px}
+h2 em,h1 em{font-style:normal;color:var(--forest2)}
+.dark h2 em,.forest h2 em,.photo h2 em,.dark h1 em,.photo h1 em{color:var(--lime)}
+h3{font-size:24px;letter-spacing:-.01em;line-height:1.15}
+p{font-size:20px;line-height:1.5}
+.lead{font-size:24px;line-height:1.45;max-width:880px;color:#3b3a36}
+.dark .lead,.forest .lead,.photo .lead{color:#cfcdc6}
+.small{font-size:15px;line-height:1.45;color:var(--muted)}
+.dark .small,.forest .small,.photo .small{color:var(--muted-d)}
+.display{font-family:"Boldonse",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.15}
+.grow{flex:1}
+.row{display:flex;gap:28px}
+.note{position:absolute;left:96px;right:96px;bottom:30px;font-size:13px;line-height:1.4;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.note .ic{width:16px;height:16px;margin-top:1px;color:var(--muted)}
+.dark .note,.forest .note,.photo .note{color:var(--muted-d)}
+
+/* status chips */
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 13px;border-radius:99px;white-space:nowrap}
+.st .ic{width:15px;height:15px}
+.st.ok{background:var(--forest);color:#e9f3dc}
+.st.plan{background:#e3e6ff;color:#0a1f9e}
+.st.custom{background:#f1f0c2;color:#4c4b07}
+.dark .st.plan{background:#1b2152;color:#c8cfff}
+
+/* photos */
+.photo{color:var(--paper);background:#000}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.86) 0%,rgba(10,10,10,.55) 45%,rgba(10,10,10,.08) 100%)}
+.shade.bottom{background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 16%),linear-gradient(0deg,rgba(10,10,10,.9) 0%,rgba(10,10,10,.35) 55%,rgba(10,10,10,.1) 100%)}
+.photo > *:not(.bg):not(.shade):not(.top):not(.credit){position:relative;z-index:2}
+.photo > .top{z-index:3}
+.card > .ic:first-child{display:block;width:34px;height:34px;color:var(--forest2)}
+.dark .card > .ic:first-child,.forest .card > .ic:first-child{color:var(--lime)}
+.card h3 + .ic,.card div > .ic{width:26px;height:26px}
+.credit{position:absolute!important;right:28px;bottom:22px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);z-index:3}
+.img{width:100%;height:100%;object-fit:cover;display:block;border-radius:18px}
+
+/* placeholder */
+.ph{border:2px dashed #b9b7ae;border-radius:18px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.025) 0 14px,transparent 14px 28px),#e4e2db;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#77756d;text-align:center;padding:24px}
+.ph .ic{width:40px;height:40px;stroke-width:1.3}
+.ph b{font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.ph span{font-size:14px;max-width:300px;line-height:1.4}
+.dark .ph{background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px),#1f1f1f;border-color:#4a4a46;color:#8e8c85}
+
+/* cards */
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:30px}
+.light .card{background:#fff}
+.dark .card{background:var(--ink2);border-color:#2f2f2c}
+.forest .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.card .ic.big{width:34px;height:34px;color:var(--forest2);margin-bottom:18px}
+.dark .card .ic.big,.forest .card .ic.big{color:var(--lime)}
+.card p{font-size:17px;line-height:1.5;color:#4a4944;margin-top:10px}
+.dark .card p,.forest .card p{color:#bdbbb4}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+
+.list{list-style:none;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.4}
+.list li .ic{width:20px;height:20px;margin-top:2px;color:var(--forest2)}
+.dark .list li .ic,.forest .list li .ic{color:var(--lime)}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:600}
+.pill .ic{width:18px;height:18px;color:var(--forest2)}
+.dark .pill{background:var(--ink2);border-color:#333;color:var(--paper)}
+.dark .pill .ic{color:var(--lime)}
+.num{font-family:"Boldonse",sans-serif;font-size:15px;color:var(--forest2)}
+.dark .num,.forest .num{color:var(--lime)}
+.quote{font-size:78px;font-stretch:110%;font-weight:800;letter-spacing:-.035em;line-height:1}
+</style>
+</head>
+<body>
+
+<!-- 01 CAPA -->
+<section class="slide photo" style="padding:96px 104px">
+  <img class="bg" src="assets/jpg/foto-01.jpg" alt="">
+  <div class="shade"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <img src="../images/logo-mot.svg" alt="MOT Group" style="height:44px">
+    <span class="small" style="letter-spacing:.16em;text-transform:uppercase;color:#d6d4cc">Apresentação institucional · 2027</span>
+  </div>
+  <div class="grow"></div>
+  <div class="kicker" style="color:#e2e0d8">Soluções para o desenvolvimento turístico municipal</div>
+  <h1 style="font-size:92px;font-stretch:112%;max-width:1140px;letter-spacing:-.035em;line-height:.98">Sua cidade é única. Sua presença turística digital <em>também deve ser.</em></h1>
+  <p class="lead" style="margin-top:34px;max-width:780px">Estratégia, tecnologia, design e produção audiovisual integrados para tornar municípios mais descobríveis, valorizados e explorados.</p>
+  <span class="credit">Rebouças · PR — imagem aérea do acervo do case</span>
+</section>
+
+<!-- 02 QUEM SOMOS -->
+<section class="slide dark">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">02</span></div>
+  <div class="kicker">Quem somos</div>
+  <div class="row" style="gap:64px;align-items:flex-start">
+    <div style="flex:1.1">
+      <h2 style="font-size:54px">Um grupo de negócios guiado por <em>tecnologia</em> — e pelas pessoas.</h2>
+      <p class="lead" style="margin-top:28px">A MOT Group combina estratégia, comunicação visual e proximidade humana para resolver desafios e criar novas oportunidades. Usamos tecnologia para gerar eficiência e criatividade para criar significado.</p>
+    </div>
+    <div class="ph" style="flex:.9;height:330px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><b>Placeholder · foto</b><span>Equipe MOT em campo / bastidores de produção</span></div>
+  </div>
+  <div class="grow"></div>
+  <div class="grid g3">
+    <div class="card"><span class="num">01</span><div style="display:flex;align-items:center;gap:14px;margin-top:14px;color:var(--lime)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><h3>Strategy</h3></div><p>Estratégia, comunicação, marketing e desenvolvimento de negócios.</p></div>
+    <div class="card"><span class="num">02</span><div style="display:flex;align-items:center;gap:14px;margin-top:14px;color:var(--lime)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m14.31 8 5.74 9.94"/><path d="M9.69 8h11.48"/><path d="m7.38 12 5.74-9.94"/><path d="M9.69 16 3.95 6.06"/><path d="M14.31 16H2.83"/><path d="m16.62 12-5.74 9.94"/></svg><h3>Visuals</h3></div><p>Produção audiovisual, fotografia, direção de arte e experiências visuais.</p></div>
+    <div class="card"><span class="num">03</span><div style="display:flex;align-items:center;gap:14px;margin-top:14px;color:var(--lime)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg><h3>Tech Labs</h3></div><p>Plataformas digitais, inovação, desenvolvimento tecnológico e inteligência de dados.</p></div>
+  </div>
+  <p class="small" style="margin-top:22px">A solução de turismo municipal nasce da integração dessas três competências — não somos apenas uma fábrica de sites, uma agência ou uma produtora.</p>
+</section>
+
+<!-- 03 ABERTURA ECONOMIA -->
+<section class="slide photo" style="justify-content:flex-end;padding-bottom:110px">
+  <img class="bg" src="assets/jpg/foto-padaria-lopes.jpg" alt="">
+  <div class="shade bottom"></div>
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">03</span></div>
+  <div class="kicker">Capítulo 1 · A oportunidade</div>
+  <div class="quote" style="max-width:1300px">O turismo não movimenta apenas visitantes. <span style="color:var(--lime)">Movimenta economias.</span></div>
+  <span class="credit">Padaria Lopes · Rebouças</span>
+</section>
+
+<!-- 04 SETORES -->
+<section class="slide">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">04</span></div>
+  <div class="kicker">Quem se beneficia</div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <h2 style="max-width:860px">Cada visita pode chegar a muitos setores da economia local.</h2>
+    <p class="small" style="max-width:420px;font-size:17px">Quando alguém decide visitar uma cidade, consome produtos e serviços muito além dos atrativos turísticos.</p>
+  </div>
+  <div class="grow"></div>
+  <style>.sec{padding:26px 24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}.sec h3{font-size:20px!important}</style><div class="grid g5" style="gap:16px">
+    <div class="card sec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><h3 style="font-size:19px;margin-top:12px">Restaurantes</h3></div>
+    <div class="card sec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.6 13.11 5.79-3.21c1.89-1.05 4.79 1.78 3.71 3.71l-3.22 5.81C8.8 23.16.79 15.23 4.6 13.11Z"/><path d="m10.5 9.5-1-2.29C9.2 6.48 8.8 6 8 6H4.5C2.79 6 2 6.5 2 8.5a7.71 7.71 0 0 0 2 4.83"/><path d="M8 6c0-1.55.24-4-2-4-2 0-2.5 2.17-2.5 4"/><path d="m14.5 13.5 2.29 1c.73.3 1.21.7 1.21 1.5v3.5c0 1.71-.5 2.5-2.5 2.5a7.71 7.71 0 0 1-4.83-2"/><path d="M18 16c1.55 0 4-.24 4 2 0 2-2.17 2.5-4 2.5"/></svg><h3 style="font-size:19px;margin-top:12px">Padarias e cafés</h3></div>
+    <div class="card sec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg><h3 style="font-size:19px;margin-top:12px">Hotéis e pousadas</h3></div>
+    <div class="card sec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20"/><path d="M16 18h-5"/><path d="M18 5a1 1 0 0 0-1 1v5.573"/><path d="M3 4h8.129a1 1 0 0 1 .99.863L13 11.246"/><path d="M4 11V4"/><path d="M7 15h.01"/><path d="M8 10.1V4"/><circle cx="18" cy="18" r="2"/><circle cx="7" cy="15" r="5"/></svg><h3 style="font-size:19px;margin-top:12px">Propriedades rurais</h3></div>
+    <div class="card sec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg><h3 style="font-size:19px;margin-top:12px">Pequenos produtores</h3></div>
+    <div class="card sec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><h3 style="font-size:19px;margin-top:12px">Artesãos</h3></div>
+    <div class="card sec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg><h3 style="font-size:19px;margin-top:12px">Comércio local</h3></div>
+    <div class="card sec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><h3 style="font-size:19px;margin-top:12px">Transportes e combustível</h3></div>
+    <div class="card sec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg><h3 style="font-size:19px;margin-top:12px">Guias turísticos</h3></div>
+    <div class="card sec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg><h3 style="font-size:19px;margin-top:12px">Eventos, cultura e lazer</h3></div>
+  </div>
+  <p class="small" style="margin-top:26px;font-size:17px">E também prestadores de serviços, organizadores de eventos e empreendedores criativos — muitos deles sem recursos para estratégias próprias de marketing digital.</p>
+</section>
+
+<!-- 05 CADEIA -->
+<section class="slide dark">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">05</span></div>
+  <div class="kicker">Onde atuamos</div>
+  <h2>Antes de consumir na cidade, o visitante precisa <em>descobrir</em> que ela existe.</h2>
+  <div class="grow"></div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative">
+    <div style="position:absolute;top:-40px;left:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lime)">Infraestrutura digital de promoção turística ↓</div>
+    <div class="card hl" style="padding:24px;min-height:200px"><span class="num">01</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><h3 style="margin-top:12px">Visibilidade do destino</h3></div>
+    <div class="card hl" style="padding:24px"><span class="num">02</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><h3 style="margin-top:12px">Interesse</h3></div>
+    <div class="card hl" style="padding:24px"><span class="num">03</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><h3 style="margin-top:12px">Planejamento</h3></div>
+    <div class="card" style="padding:24px;background:transparent"><span class="num" style="color:#8e8c85">04</span><h3 style="margin-top:44px;color:#cfcdc6">Visitação</h3></div>
+    <div class="card" style="padding:24px;background:transparent"><span class="num" style="color:#8e8c85">05</span><h3 style="margin-top:44px;color:#cfcdc6">Consumo local</h3></div>
+    <div class="card" style="padding:24px;background:transparent"><span class="num" style="color:#8e8c85">06</span><h3 style="margin-top:44px;color:#cfcdc6">Desenvolvimento econômico</h3></div>
+  </div>
+  <style>.hl{border:1.5px solid var(--lime)!important;background:#23240f!important}.slide.dark .card .num + .ic{display:block;width:30px;height:30px;color:var(--lime);margin-top:18px}</style>
+  <p class="lead" style="margin-top:44px;font-size:21px">Nossa solução atua na etapa fundamental do processo: tornar o município conhecido, desejado e fácil de planejar.</p>
+  <div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Uma presença digital estruturada reduz barreiras de informação e amplia as possibilidades de descoberta. Ela não garante, isoladamente, aumento de visitantes ou de faturamento — o desenvolvimento turístico envolve outros fatores.</span></div>
+</section>
+
+<!-- 06 O DESAFIO -->
+<section class="slide">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">06</span></div>
+  <div class="kicker">Capítulo 2 · O desafio</div>
+  <div class="row" style="gap:70px;flex:1">
+    <div style="flex:1;display:flex;flex-direction:column">
+      <h2 style="font-size:56px">Ter potencial turístico não basta. É preciso torná-lo <em>descobrível.</em></h2>
+      <p class="lead" style="margin-top:28px;font-size:21px">Em muitas cidades pequenas e médias, quem deseja visitar precisa garimpar informações em lugares diferentes — e ainda assim não sabe o que visitar, onde comer, onde dormir ou como montar um roteiro.</p>
+    </div>
+    <div style="flex:.95;display:grid;gap:14px;align-content:center">
+      <div class="card" style="display:flex;gap:18px;align-items:center;padding:22px 26px"><span style="font-size:28px;color:var(--forest2)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg></span><div><h3 style="font-size:20px">Redes sociais dispersas</h3><p style="margin:4px 0 0;font-size:16px">Cada estabelecimento em um perfil, sem visão do conjunto.</p></div></div>
+      <div class="card" style="display:flex;gap:18px;align-items:center;padding:22px 26px"><span style="font-size:28px;color:var(--forest2)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3 style="font-size:20px">Dependência do boca a boca</h3><p style="margin:4px 0 0;font-size:16px">Informação só disponível para quem conhece alguém na cidade.</p></div></div>
+      <div class="card" style="display:flex;gap:18px;align-items:center;padding:22px 26px"><span style="font-size:28px;color:var(--forest2)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><div><h3 style="font-size:20px">Pesquisa local a local</h3><p style="margin:4px 0 0;font-size:16px">Horários, contatos e endereços buscados um por um.</p></div></div>
+      <div class="card" style="display:flex;gap:18px;align-items:center;padding:22px 26px"><span style="font-size:28px;color:var(--forest2)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span><div><h3 style="font-size:20px">Páginas que não foram feitas para o turista</h3><p style="margin:4px 0 0;font-size:16px">Conteúdo institucional sem foco na experiência da visita.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 GENÉRICA x MOT -->
+<section class="slide light">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">07</span></div>
+  <div class="kicker">Duas abordagens</div>
+  <h2 style="font-size:54px">Uma cidade única não deveria ter uma experiência digital <em>genérica.</em></h2>
+  <div class="grow"></div>
+  <div class="row" style="gap:22px;align-items:stretch">
+    <div class="card" style="flex:1;background:#eceae4;border-color:#dcdad2">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><h3 style="color:#6b6a64">Plataforma genérica</h3><span class="st" style="background:#dcdad2;color:#55544f">Catálogo</span></div>
+      <ul class="list cmp-neg">
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Estrutura replicada entre cidades</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Identidade visual pouco representativa</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Categorias predefinidas</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Conteúdo organizado como catálogo</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Imagens genéricas, pouca narrativa visual</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Baixa diferenciação territorial</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Foco apenas em publicar informações</li>
+      </ul>
+    </div>
+    <div class="card" style="flex:1.25;background:var(--ink);color:var(--paper);border-color:var(--ink)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><h3>Plataforma personalizada MOT</h3><span class="st" style="background:var(--lime);color:var(--ink)">Experiência</span></div>
+      <ul class="list cmp-pos" style="grid-template-columns:1fr 1fr;column-gap:26px">
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Identidade visual do município</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Direção de arte profissional</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Arquitetura de informação própria</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Categorias pela vocação local</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Experiência centrada no turista</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Produção audiovisual original</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Contexto histórico e cultural</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mapas interativos</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Informação que facilita decisões</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gestão contínua de conteúdo</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Indicadores de desempenho</li>
+      </ul>
+    </div>
+  </div>
+  <style>.cmp-neg li{color:#6b6a64}.cmp-neg li .ic{color:#a19f97!important}.cmp-neg li{font-size:19px}.cmp-pos li{font-size:19px}.cmp-pos li .ic{color:var(--lime)!important}</style>
+  <p class="small" style="margin-top:22px">O problema não é a ferramenta — nós também usamos tecnologia e inteligência artificial. O problema é construir experiência turística sem estratégia, curadoria, direção de arte e identidade territorial.</p>
+</section>
+
+<!-- 08 MANIFESTO -->
+<section class="slide photo" style="justify-content:center">
+  <img class="bg" src="assets/jpg/foto-21.jpg" alt="">
+  <div class="shade"></div>
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">08</span></div>
+  <div class="kicker">Capítulo 3 · Nossa abordagem</div>
+  <div class="quote" style="font-size:72px;max-width:1100px">Não adaptamos municípios à nossa tecnologia.<br><span style="color:var(--lime)">Adaptamos nossa tecnologia à identidade de cada município.</span></div>
+  <p class="lead" style="margin-top:36px;max-width:760px;font-size:21px">Existe uma infraestrutura tecnológica compartilhada e reutilizável — mas a experiência que o visitante vê reflete o território. Não é trocar logo, cores e textos de um mesmo template.</p>
+  <span class="credit">Igreja histórica · Rebouças</span>
+</section>
+
+<!-- 09 IDENTIDADE TERRITORIAL -->
+<section class="slide">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">09</span></div>
+  <div class="kicker">Identidade territorial</div>
+  <h2 style="font-size:54px">Cada vocação pede uma plataforma <em>diferente.</em></h2>
+  <div class="grid g3" style="margin-top:40px;flex:1">
+    <div style="display:flex;flex-direction:column;gap:16px"><div style="flex:1;min-height:0"><img class="img" src="assets/jpg/foto-29.jpg" alt=""></div><div><h3>Turismo religioso</h3><p class="small" style="font-size:16px;margin-top:6px">Templos, celebrações, peregrinações e patrimônio religioso.</p></div></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><div style="flex:1;min-height:0"><img class="img" src="assets/jpg/foto-23.jpg" alt=""></div><div><h3>Turismo rural</h3><p class="small" style="font-size:16px;margin-top:6px">Propriedades, experiências no campo, agricultura familiar e roteiros pelo interior.</p></div></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><div style="flex:1;min-height:0"><img class="img" src="assets/jpg/foto-19.jpg" alt=""></div><div><h3>Ecoturismo</h3><p class="small" style="font-size:16px;margin-top:6px">Trilhas, cachoeiras, parques, orientações ambientais e por tipo de atividade.</p></div></div>
+  </div>
+  <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <span class="small" style="font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-right:8px">Consideramos</span>
+    <span class="pill">História</span><span class="pill">Tradições</span><span class="pill">Arquitetura</span><span class="pill">Paisagens</span><span class="pill">Gastronomia</span><span class="pill">Produtos locais</span><span class="pill">Economia</span><span class="pill">Comunidade</span><span class="pill">Públicos desejados</span>
+  </div>
+</section>
+
+<!-- 10 TCD -->
+<section class="slide dark">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">10</span></div>
+  <div class="kicker">Metodologia · Tourist-Centered Design</div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <h2 style="max-width:900px">O turista está no centro de <em>todas</em> as decisões.</h2>
+    <p class="small" style="max-width:430px;font-size:16px">TCD — Design Centrado no Turista — é uma abordagem própria da MOT, inspirada nos princípios de design centrado no usuário. Não é uma norma ou certificação internacional.</p>
+  </div>
+  <div class="grow"></div>
+  <div class="grid g6" style="gap:12px">
+    <div class="card tcd"><span class="num">01</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><h3>Descobrir</h3><p>O que existe aqui? Por que conhecer este destino?</p></div>
+    <div class="card tcd"><span class="num">02</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg><h3>Despertar interesse</h3><p>Imagens, narrativas e experiências que transformam curiosidade em vontade.</p></div>
+    <div class="card tcd"><span class="num">03</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><h3>Planejar</h3><p>Onde dormir, comer, quanto tempo ficar, o que é acessível.</p></div>
+    <div class="card tcd"><span class="num">04</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><h3>Explorar</h3><p>Encontrar pontos, organizar percursos, descobrir o que está perto.</p></div>
+    <div class="card tcd"><span class="num">05</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg><h3>Vivenciar</h3><p>Conexão com cultura, gastronomia, comércio e empreendedores.</p></div>
+    <div class="card tcd"><span class="num">06</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg><h3>Compartilhar</h3><p>Roteiros e experiências que levam outras pessoas ao destino.</p></div>
+  </div>
+  <style>.tcd{padding:24px 22px;min-height:300px}.tcd .ic{display:block;width:30px;height:30px;color:var(--lime);margin:22px 0 18px}.tcd h3{font-size:21px}.tcd p{font-size:15px!important}</style>
+  <p class="lead" style="margin-top:34px;font-size:20px">A prefeitura tem necessidades institucionais; o visitante tem necessidades práticas. <span style="color:var(--paper)">A solução atende às duas.</span></p>
+</section>
+
+<!-- 11 HISTÓRIA -->
+<section class="slide">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">11</span></div>
+  <div class="row" style="gap:56px;flex:1">
+    <div style="flex:1;display:flex;flex-direction:column">
+      <div class="kicker">História, cultura e patrimônio</div>
+      <h2 style="font-size:54px">Conhecer um destino também é conhecer <em>sua história.</em></h2>
+      <p class="lead" style="margin-top:24px;font-size:20px">Em vez de apenas foto, nome e endereço de um monumento, organizamos informações que ajudam o visitante a compreender seu significado.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:26px">
+        <span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Linhas do tempo</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Fotografias históricas</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>Monumentos</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h4"/><path d="M12 7v5"/><path d="M14 22v-4a2 2 0 0 0-4 0v4"/><path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22"/><path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7"/></svg>Manifestações religiosas</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Personagens</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>Saberes tradicionais</span>
+      </div>
+      <div class="grow"></div>
+      <div class="grid g2" style="gap:14px">
+        <div class="card" style="padding:20px 22px"><h3 style="font-size:17px">Prefeitura fornece</h3><p style="font-size:15px;margin-top:6px">Pesquisa historiográfica, documentos, textos e validação — própria ou por profissionais indicados.</p></div>
+        <div class="card" style="padding:20px 22px;background:var(--ink);color:var(--paper);border-color:var(--ink)"><h3 style="font-size:17px">MOT entrega</h3><p style="font-size:15px;margin-top:6px;color:#cfcdc6">Organização editorial, estrutura digital, tratamento visual e apresentação.</p></div>
+      </div>
+    </div>
+    <div style="flex:.95;display:grid;grid-template-rows:1.3fr 1fr;gap:14px">
+      <img class="img" src="assets/jpg/historia-trem.jpg" alt="" style="filter:grayscale(1)">
+      <div class="grid g2" style="gap:14px"><img class="img" src="assets/jpg/historia-estacao.jpg" alt="" style="filter:grayscale(1)"><img class="img" src="assets/jpg/historia-rua.jpg" alt="" style="filter:grayscale(1)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 INVENTÁRIO -->
+<section class="slide light">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">12</span></div>
+  <div class="kicker">Mapeamento e inventário turístico digital</div>
+  <div class="row" style="gap:60px;flex:1">
+    <div style="flex:1.05;display:flex;flex-direction:column">
+      <h2 style="font-size:52px">Categorias definidas pela <em>realidade local</em> — não por um molde.</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:30px">
+        <span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20"/><path d="M16 18h-5"/><path d="M18 5a1 1 0 0 0-1 1v5.573"/><path d="M3 4h8.129a1 1 0 0 1 .99.863L13 11.246"/><path d="M4 11V4"/><path d="M7 15h.01"/><path d="M8 10.1V4"/><circle cx="18" cy="18" r="2"/><circle cx="7" cy="15" r="5"/></svg>Turismo rural</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h4"/><path d="M12 7v5"/><path d="M14 22v-4a2 2 0 0 0-4 0v4"/><path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22"/><path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7"/></svg>Religioso</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg>Ecoturismo</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>Aventura</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg>Gastronomia</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>Hospedagem</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>Patrimônio histórico</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>Artesanato</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Agricultura familiar</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Eventos e festas</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Negócios</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>Família</span>
+      </div>
+      <div class="grow"></div>
+      <p class="small" style="font-size:16px">A quantidade de pontos cadastrados é dimensionada para cada município e o inventário pode ser ampliado ao longo do tempo. É uma ferramenta complementar de organização e divulgação — não substitui inventários turísticos oficiais.</p>
+    </div>
+    <div style="flex:.8;display:flex;align-items:center">
+      <div class="card" style="padding:0;overflow:hidden;width:100%;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)">
+        <img src="assets/jpg/foto-gumeiro.jpg" alt="" style="width:100%;height:200px;object-fit:cover;display:block">
+        <div style="padding:24px 26px">
+          <div class="small" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700">Página do ponto · estrutura</div>
+          <h3 style="margin:8px 0 16px">Nome do atrativo ou estabelecimento</h3>
+          <div class="grid g2" style="gap:10px 18px;font-size:15px">
+            <div style="display:flex;gap:8px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Descrição</div>
+            <div style="display:flex;gap:8px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Fotos profissionais</div>
+            <div style="display:flex;gap:8px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Localização</div>
+            <div style="display:flex;gap:8px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Horários</div>
+            <div style="display:flex;gap:8px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Contatos e redes</div>
+            <div style="display:flex;gap:8px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Comodidades</div>
+            <div style="display:flex;gap:8px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>Acessibilidade</div>
+            <div style="display:flex;gap:8px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>Contexto cultural</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 ATRIBUTOS GASTRONOMIA -->
+<section class="slide">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">13</span></div>
+  <div class="kicker">Sistema de atributos turísticos · Gastronomia</div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <h2 style="font-size:52px;max-width:900px">Ícones com função: decidir <em>sem ler textos longos.</em></h2>
+    <span class="st ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Prévia no case</span>
+  </div>
+  <div class="grid g3" style="margin-top:38px;flex:1">
+    <div class="card attr"><h3>Identidade local</h3><p>Valoriza o que portais convencionais deixam passar.</p>
+      <ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20"/><path d="M16 18h-5"/><path d="M18 5a1 1 0 0 0-1 1v5.573"/><path d="M3 4h8.129a1 1 0 0 1 .99.863L13 11.246"/><path d="M4 11V4"/><path d="M7 15h.01"/><path d="M8 10.1V4"/><circle cx="18" cy="18" r="2"/><circle cx="7" cy="15" r="5"/></svg>Agricultura familiar</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Produção artesanal</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg>Culinária regional</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Produtos locais</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>Comida caseira</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>Café colonial</li></ul></div>
+    <div class="card attr"><h3>Preferências e restrições</h3><p>Para quem tem necessidades alimentares.</p>
+      <ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Opções vegetarianas</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8q6 0 6-6-6 0-6 6"/><path d="M17.41 3.59a10 10 0 1 0 3 3"/><path d="M2 2a26.6 26.6 0 0 1 10 20c.9-6.82 1.5-9.5 4-14"/></svg>Opções veganas</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8"/><path d="M9 2v1.343M15 2v2.789a4 4 0 0 0 .672 2.219l.656.984a4 4 0 0 1 .672 2.22v1.131M7.8 7.8l-.128.192A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-3"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.472 6.472 0 0 0 3.435.435"/><line x1="2" x2="22" y1="2" y2="22"/></svg>Sem lactose</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 10-10"/><path d="m16 8-1.17 1.17"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="m8 8-.53.53a3.5 3.5 0 0 0 0 4.94L9 15l1.53-1.53c.55-.55.88-1.25.98-1.97"/><path d="M10.91 5.26c.15-.26.34-.51.56-.73L13 3l1.53 1.53a3.5 3.5 0 0 1 .28 4.62"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="m16 16-.53.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.49 3.49 0 0 1 1.97-.98"/><path d="M18.74 13.09c.26-.15.51-.34.73-.56L21 11l-1.53-1.53a3.5 3.5 0 0 0-4.62-.28"/><line x1="2" x2="22" y1="2" y2="22"/></svg>Sem glúten</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Informação de alergênicos</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>Cardápio infantil</li></ul></div>
+    <div class="card attr"><h3>Acessibilidade e estrutura</h3><p>Para uma experiência mais inclusiva.</p>
+      <ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>Entrada acessível</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18"/><path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8"/></svg>Banheiro acessível</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>Estacionamento e vagas</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>Aceita pets</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>Wi-Fi</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Reservas</li></ul></div>
+  </div>
+  <style>.attr{padding:26px 28px}.attr ul{list-style:none;display:grid;gap:14px;margin-top:24px}.attr li{display:flex;gap:14px;align-items:center;font-size:19px}.attr li .ic{width:34px;height:34px;padding:7px;border-radius:10px;background:#e8efe2;color:var(--forest2)}.attr:nth-child(2) li .ic{background:#f1f0c2;color:#5d5c08}.attr:nth-child(3) li .ic{background:#e3e6ff;color:var(--blue)}.attr p{font-size:15px!important;margin-top:4px!important}</style>
+  <div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Informações fornecidas ou validadas pelos próprios estabelecimentos, com orientação de confirmação direta. Atributos não equivalem a certificação: “sem glúten” não garante ausência de contaminação cruzada; “entrada acessível” não é laudo de acessibilidade.</span></div>
+</section>
+
+<!-- 14 HOSPEDAGEM -->
+<section class="slide photo">
+  <img class="bg" src="assets/jpg/foto-06.jpg" alt="">
+  <div class="shade"></div>
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">14</span></div>
+  <div class="kicker">Sistema de atributos · Hospedagem</div>
+  <h2 style="max-width:820px">Hospedagem compatível com cada <em>perfil de viajante.</em></h2>
+  <p class="lead" style="margin-top:24px;max-width:640px;font-size:20px">Hotéis, pousadas, hospedagens rurais e outros formatos apresentados com informações claras para que o próprio visitante decida.</p>
+  <div class="grow"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;max-width:1000px" class="hpills">
+    <span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>Wi-Fi</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>Café da manhã</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>Estacionamento</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg>Área externa</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>Climatização</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>Piscina</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>Acessibilidade</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Ambiente familiar</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>Aceita pets</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>Espaço infantil</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>Cozinha</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Localização</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>Direcionamento para reservas</span>
+  </div>
+  <style>.hpills .pill{background:rgba(20,20,20,.55);border-color:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(6px)}.hpills .pill .ic{color:var(--lime)}</style>
+  <p class="small" style="margin-top:22px;color:#cfcdc6">Não é classificação hoteleira oficial, avaliação por estrelas ou certificação.</p>
+  <span class="credit">Paisagem rural · Rebouças</span>
+</section>
+
+<!-- 15 MAPA -->
+<section class="slide dark">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">15</span></div>
+  <div class="row" style="gap:56px;flex:1">
+    <div style="flex:1;display:flex;flex-direction:column">
+      <div class="kicker">Mapas interativos e roteiros</div>
+      <h2 style="font-size:52px">Transformamos pontos turísticos em <em>possibilidades de exploração.</em></h2>
+      <p class="lead" style="margin-top:24px;font-size:19px">Um turista chega pela manhã: encontra atrativos próximos, onde almoçar e o que fazer na região — essencial em municípios com atrativos espalhados pelo interior.</p>
+      <div class="grow"></div>
+      <div style="display:grid;gap:12px">
+        <div style="display:flex;gap:14px;align-items:center"><span class="st ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>No case</span><span style="font-size:17px">Mapa interativo com pontos de demonstração, filtros por categoria</span></div>
+        <div style="display:flex;gap:14px;align-items:center"><span class="st plan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Prevista</span><span style="font-size:17px">Localização do visitante (com autorização) e atrações próximas</span></div>
+        <div style="display:flex;gap:14px;align-items:center"><span class="st plan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Prevista</span><span style="font-size:17px">Roteiros personalizados e envio para apps de navegação</span></div>
+      </div>
+    </div>
+    <div style="flex:1.05;border-radius:22px;overflow:hidden;position:relative;background:#1b1d1a;border:1px solid #2f2f2c">
+      <svg viewBox="0 0 700 640" style="width:100%;height:100%;display:block" preserveAspectRatio="xMidYMid slice">
+        <rect width="700" height="640" fill="#1b1f1b"/>
+        <g fill="none" stroke="#263026" stroke-width="1.2">
+          <path d="M-20 120 C120 80 220 160 360 120 S600 60 720 110"/><path d="M-20 170 C120 130 220 210 360 170 S600 110 720 160"/><path d="M-20 420 C140 380 260 470 400 430 S620 380 720 420"/><path d="M-20 470 C140 430 260 520 400 480 S620 430 720 470"/><path d="M-20 520 C140 480 260 570 400 530 S620 480 720 520"/>
+        </g>
+        <path d="M80 640 C150 520 200 470 330 330 S520 180 720 120" stroke="#3a3f39" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M0 300 C140 320 240 300 330 330 S560 420 700 400" stroke="#3a3f39" stroke-width="7" fill="none"/>
+        <path d="M330 330 L360 640" stroke="#3a3f39" stroke-width="5" fill="none"/>
+        <path d="M180 240 C240 260 290 300 330 330 C400 360 470 380 540 440" stroke="#d9d918" stroke-width="3.5" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <circle cx="330" cy="330" r="70" fill="#d9d918" fill-opacity=".07" stroke="#d9d918" stroke-opacity=".35" stroke-dasharray="4 6"/>
+        <circle cx="330" cy="330" r="9" fill="#5b7bff" stroke="#fff" stroke-width="3"/>
+        <g font-family="Encode Sans" font-size="13" font-weight="700">
+          <g transform="translate(180 240)"><circle r="15" fill="#d9d918"/><text y="5" text-anchor="middle" fill="#141414">1</text></g>
+          <g transform="translate(540 440)"><circle r="15" fill="#d9d918"/><text y="5" text-anchor="middle" fill="#141414">3</text></g>
+          <g transform="translate(420 372)"><circle r="15" fill="#d9d918"/><text y="5" text-anchor="middle" fill="#141414">2</text></g>
+          <circle cx="520" cy="190" r="8" fill="#8fb98a"/><circle cx="120" cy="420" r="8" fill="#8fb98a"/><circle cx="260" cy="520" r="8" fill="#e59a5b"/><circle cx="610" cy="300" r="8" fill="#e59a5b"/><circle cx="380" cy="230" r="8" fill="#7f95ff"/><circle cx="460" cy="560" r="8" fill="#8fb98a"/>
+        </g>
+      </svg>
+      <div style="position:absolute;left:20px;top:20px;display:flex;gap:8px">
+        <span class="pill" style="font-size:13px;padding:7px 12px;background:#d9d918;color:#141414;border-color:#d9d918">Tudo</span><span class="pill" style="font-size:13px;padding:7px 12px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>Comer</span><span class="pill" style="font-size:13px;padding:7px 12px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>Dormir</span><span class="pill" style="font-size:13px;padding:7px 12px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg>Natureza</span>
+      </div>
+      <div style="position:absolute;left:20px;right:20px;bottom:20px;background:rgba(20,20,20,.92);border:1px solid #333;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center">
+        <span style="font-size:26px;color:var(--lime)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span>
+        <div style="flex:1"><div style="font-size:16px;font-weight:700">Meu roteiro · 3 paradas</div><div class="small" style="font-size:13px">Atrativo rural → almoço regional → café colonial</div></div>
+        <span class="st" style="background:#2a2a2a;color:#cfcdc6">Ilustração conceitual</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 ENGENHARIA -->
+<section class="slide">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">16</span></div>
+  <div class="row" style="gap:64px;flex:1">
+    <div style="flex:1.1;display:flex;flex-direction:column">
+      <div class="kicker">Performance, usabilidade e engenharia</div>
+      <h2 style="font-size:52px">Beleza não basta. A experiência precisa <em>funcionar no campo.</em></h2>
+      <p class="lead" style="margin-top:24px;font-size:20px">O turista consulta a plataforma durante a visita — muitas vezes em áreas rurais, com conexão móvel limitada, procurando rapidamente um endereço, horário ou contato. Design e engenharia são pensados juntos.</p>
+      <div class="grow"></div>
+      <div class="grid g3" style="gap:12px">
+        <div class="card eng"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><b>Velocidade</b><span>Carregamento leve, mídia otimizada</span></div>
+        <div class="card eng"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><b>Mobile first</b><span>Responsivo para uso em trânsito</span></div>
+        <div class="card eng"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg><b>Acessibilidade</b><span>Contraste, teclado, textos alternativos</span></div>
+        <div class="card eng"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>SEO</b><span>Dados estruturados e busca</span></div>
+        <div class="card eng"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><b>Segurança</b><span>Estabilidade e manutenção</span></div>
+        <div class="card eng"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><b>Privacidade</b><span>Boas práticas da LGPD</span></div>
+      </div>
+      <style>.eng{padding:18px 20px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.eng .ic{grid-row:span 2;width:28px;height:28px;color:var(--forest2)}.eng b{font-size:17px}.eng span{font-size:14px;color:var(--muted)}</style>
+    </div>
+    <div style="flex:.62;display:flex;align-items:center;justify-content:center">
+      <div style="width:330px;height:676px;border-radius:46px;background:#111;padding:12px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)">
+        <img src="assets/jpg/mobile-explorar.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px;display:block">
+      </div>
+    </div>
+  </div>
+  <div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Não apresentamos pontuações de performance antes de medi-las em cada projeto. Tela: MVP do case Visite Rebouças em celular.</span></div>
+</section>
+
+<!-- 17 AUDIOVISUAL -->
+<section class="slide dark" style="padding-right:0">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">17</span></div>
+  <div class="row" style="gap:56px;flex:1">
+    <div style="flex:.9;display:flex;flex-direction:column">
+      <div class="kicker">Produção audiovisual profissional</div>
+      <h2 style="font-size:44px">Antes de visitar um destino, as pessoas precisam <em>desejar conhecê-lo.</em></h2>
+      <p class="lead" style="margin-top:22px;font-size:19px">Não entregamos a plataforma e deixamos as imagens por conta da prefeitura. A produção visual faz parte da solução.</p>
+      <div class="grow"></div>
+      <ul class="list" style="grid-template-columns:1fr 1fr;column-gap:20px;gap:10px">
+        <li style="font-size:16px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>Gravações em 4K</li><li style="font-size:16px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Imagens aéreas com drone</li>
+        <li style="font-size:16px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Fotografia profissional</li><li style="font-size:16px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>Arquitetura e monumentos</li>
+        <li style="font-size:16px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg>Fotografia gastronômica</li><li style="font-size:16px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>Hospedagens e propriedades</li>
+        <li style="font-size:16px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Tratamento e correção de cor</li><li style="font-size:16px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Edição e direção de arte</li>
+      </ul>
+      <p class="small" style="margin-top:20px;font-size:14px">Diárias, deslocamentos e volume de entregas definidos pelo porte de cada município. Voos de drone conforme condições operacionais e exigências legais aplicáveis.</p>
+    </div>
+    <div style="flex:1.1;display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:14px">
+      <img class="img" src="assets/jpg/foto-02.jpg" alt="" style="grid-row:span 2;border-radius:18px 0 0 18px">
+      <img class="img" src="assets/jpg/foto-38.jpg" alt="" style="border-radius:18px 0 0 18px">
+      <div class="ph" style="border-radius:18px 0 0 18px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><b>Placeholder · bastidores</b><span>Equipe MOT em gravação / drone em operação</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 GESTÃO 24 MESES -->
+<section class="slide forest">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">18</span></div>
+  <div class="kicker">Gestão de conteúdo e manutenção</div>
+  <div class="row" style="gap:70px;align-items:center;flex:1">
+    <div style="flex:.8">
+      <div class="display" style="font-size:210px;color:var(--lime);line-height:1">24</div>
+      <div style="font-size:40px;font-weight:700;font-stretch:110%;margin-top:10px">meses de acompanhamento</div>
+      <p class="lead" style="margin-top:22px;font-size:20px">Uma plataforma turística precisa permanecer viva. Estabelecimentos abrem, horários mudam, eventos acontecem.</p>
+    </div>
+    <div style="flex:1">
+      <div class="grid g2" style="gap:12px">
+        <div class="card mt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Atualização de informações</div>
+        <div class="card mt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>Cadastro de novos estabelecimentos</div>
+        <div class="card mt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Atualização de atrativos</div>
+        <div class="card mt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Atualização de eventos</div>
+        <div class="card mt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>Organização de materiais recebidos</div>
+        <div class="card mt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Manutenção e correções técnicas</div>
+        <div class="card mt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>Acompanhamento da plataforma</div>
+        <div class="card mt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>Atualizações tecnológicas</div>
+      </div>
+      <style>.mt{padding:18px 20px;display:flex;gap:14px;align-items:center;font-size:17px;font-weight:600}.mt .ic{width:24px;height:24px;color:var(--lime)}</style>
+    </div>
+  </div>
+  <div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Dentro do escopo contratado: volumes, prazos de atendimento e limites são definidos em contrato. O município colabora com informações e validações. Novas produções audiovisuais de grande porte não estão incluídas de forma ilimitada.</span></div>
+</section>
+
+<!-- 19 CMS -->
+<section class="slide light">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">19</span></div>
+  <div class="row" style="gap:60px;flex:1">
+    <div style="flex:1;display:flex;flex-direction:column">
+      <div class="kicker">Autonomia administrativa · CMS</div>
+      <h2 style="font-size:52px">Autonomia para a prefeitura. <em>Responsabilidade continua conosco.</em></h2>
+      <p class="lead" style="margin-top:24px;font-size:20px">Um painel de gestão para que a equipe municipal publique quando quiser — sem transferir a manutenção para a administração.</p>
+      <div class="grow"></div>
+      <span class="st plan" style="align-self:flex-start"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Funcionalidade prevista · conforme escopo</span>
+      <p class="small" style="margin-top:14px;font-size:15px">Reduz a dependência operacional do fornecedor e mantém uma estrutura profissional de acompanhamento durante os 24 meses.</p>
+    </div>
+    <div style="flex:1.05;display:flex;align-items:center">
+      <div class="card" style="width:100%;padding:0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.3)">
+        <div style="display:flex;gap:7px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:center"><i style="width:11px;height:11px;border-radius:50%;background:#e3e1da"></i><i style="width:11px;height:11px;border-radius:50%;background:#e3e1da"></i><i style="width:11px;height:11px;border-radius:50%;background:#e3e1da"></i><span class="small" style="margin-left:12px;font-size:13px">Painel do município · conceito</span></div>
+        <div style="display:flex">
+          <div style="width:180px;background:var(--ink);color:#cfcdc6;padding:18px;display:grid;gap:14px;font-size:14px;align-content:start">
+            <div style="display:flex;gap:10px;align-items:center;color:var(--lime)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Início</div><div style="display:flex;gap:10px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>Estabelecimentos</div><div style="display:flex;gap:10px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Atrativos</div><div style="display:flex;gap:10px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Eventos</div><div style="display:flex;gap:10px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Conteúdos</div>
+          </div>
+          <div style="flex:1;padding:22px;display:grid;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">Editar estabelecimento</b><span class="st" style="background:var(--lime);color:var(--ink)">Publicar</span></div>
+            <div class="field"><label>Horário de funcionamento</label><div></div></div>
+            <div class="field"><label>Descrição</label><div style="height:64px"></div></div>
+            <div class="field"><label>Atributos</label><div style="display:flex;gap:6px;padding:8px;height:auto"><span class="pill" style="font-size:12px;padding:5px 10px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>Wi-Fi</span><span class="pill" style="font-size:12px;padding:5px 10px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>Acessível</span><span class="pill" style="font-size:12px;padding:5px 10px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Agric. familiar</span></div></div>
+          </div>
+        </div>
+      </div>
+      <style>.field label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}.field > div{margin-top:6px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--paper2)}</style>
+    </div>
+  </div>
+</section>
+
+<!-- 20 DADOS -->
+<section class="slide dark">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">20</span></div>
+  <div class="row" style="gap:56px;flex:1">
+    <div style="flex:.9;display:flex;flex-direction:column">
+      <div class="kicker">Inteligência de dados</div>
+      <h2 style="font-size:50px">Entenda o que desperta <em>interesse</em> pelo seu município.</h2>
+      <p class="lead" style="margin-top:22px;font-size:19px">Dashboard e relatórios periódicos com indicadores de comportamento digital — para orientar decisões de comunicação turística.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:26px">
+        <span class="pill">Usuários</span><span class="pill">Origem dos acessos</span><span class="pill">Páginas e atrativos mais vistos</span><span class="pill">Categorias de interesse</span><span class="pill">Interações com mapas</span><span class="pill">Cliques em contato e rotas</span><span class="pill">Dispositivos</span><span class="pill">Campanhas</span>
+      </div>
+      <div class="grow"></div>
+      <span class="st plan" style="align-self:flex-start"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Prevista · escopo comercial</span>
+    </div>
+    <div style="flex:1.1;display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="flex:1;padding:26px;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between"><b style="font-size:16px">Interesse por categoria</b><span class="small" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">Ilustrativo · sem dados reais</span></div>
+        <div style="flex:1;display:grid;gap:14px;align-content:center;margin-top:16px">
+          <div class="bar"><span>Turismo rural</span><i style="width:88%"></i></div>
+          <div class="bar"><span>Gastronomia</span><i style="width:72%;background:#9aa0ff"></i></div>
+          <div class="bar"><span>Hospedagem</span><i style="width:58%;background:#9aa0ff"></i></div>
+          <div class="bar"><span>História e cultura</span><i style="width:46%;background:#9aa0ff"></i></div>
+          <div class="bar"><span>Eventos</span><i style="width:32%;background:#9aa0ff"></i></div>
+        </div>
+      </div>
+      <style>.bar{display:grid;grid-template-columns:170px 1fr;align-items:center;font-size:15px;color:#cfcdc6}.bar i{display:block;height:18px;border-radius:6px;background:var(--lime)}</style>
+      <div class="grid g3" style="gap:14px">
+        <div class="card" style="padding:18px 20px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><div class="small" style="margin-top:8px;font-size:13px">Interações com mapa</div><div style="height:8px;border-radius:4px;background:#333;margin-top:10px"></div></div>
+        <div class="card" style="padding:18px 20px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><div class="small" style="margin-top:8px;font-size:13px">Cliques para contato</div><div style="height:8px;border-radius:4px;background:#333;margin-top:10px"></div></div>
+        <div class="card" style="padding:18px 20px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><div class="small" style="margin-top:8px;font-size:13px">Cliques em rotas</div><div style="height:8px;border-radius:4px;background:#333;margin-top:10px"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Interesse digital não é visitação presencial: um acesso não comprova uma visita, e um clique não comprova consumo. Os indicadores complementam outras informações municipais e não medem, sozinhos, impacto econômico.</span></div>
+</section>
+
+<!-- 21 LANÇAMENTO -->
+<section class="slide">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">21</span></div>
+  <div class="kicker">Comunicação e lançamento</div>
+  <h2 style="font-size:54px;max-width:1100px">Uma plataforma nova precisa ser <em>apresentada</em> à cidade e aos visitantes.</h2>
+  <div class="grid g3" style="margin-top:44px">
+    <div class="card"><span style="font-size:34px;color:var(--forest2)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3 style="margin-top:14px">Para a população</h3><p>Peças institucionais e conteúdo para redes sociais que apresentam a nova ferramenta.</p></div>
+    <div class="card"><span style="font-size:34px;color:var(--forest2)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span><h3 style="margin-top:14px">Para empreendedores</h3><p>Materiais que mostram como os negócios locais aparecem e se beneficiam.</p></div>
+    <div class="card"><span style="font-size:34px;color:var(--forest2)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></span><h3 style="margin-top:14px">Para visitantes</h3><p>Materiais com QR Code e conteúdos promocionais de apresentação do destino.</p></div>
+  </div>
+  <div class="ph" style="flex:1;margin:22px 0 20px;flex-direction:row;gap:18px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><div style="text-align:left"><b>Placeholder · mockups de lançamento</b><br><span style="max-width:none">Peças de redes sociais, cartaz com QR Code e materiais institucionais aplicados</span></div></div>
+  <p class="small" style="font-size:16px">Quantidade e formatos definidos no diagnóstico. A gestão contínua das redes sociais da prefeitura não faz parte da condição padrão e pode ser avaliada separadamente.</p>
+</section>
+
+<!-- 22 REFERÊNCIAS -->
+<section class="slide light">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">22</span></div>
+  <div class="kicker">Referências técnicas e boas práticas</div>
+  <h2 style="font-size:50px;max-width:1100px">Desenvolvimento orientado por <em>referências reconhecidas.</em></h2>
+  <div class="grid g4" style="margin-top:36px;gap:14px;flex:1">
+    <div class="card ref"><b>ISO 21902:2021</b><span>Turismo acessível para todos</span><p>Orienta como pensamos a informação sobre inclusão e acessibilidade turística.</p></div>
+    <div class="card ref"><b>ABNT NBR 9050</b><span>Acessibilidade física</span><p>Referência para estruturar informações sobre acessibilidade em espaços e edificações.</p></div>
+    <div class="card ref"><b>WCAG 2.2</b><span>Acessibilidade digital</span><p>Contraste, legibilidade, teclado, textos alternativos e organização das interfaces.</p></div>
+    <div class="card ref"><b>Schema.org</b><span>Dados estruturados</span><p>Restaurantes, hospedagens, eventos e atrações legíveis por mecanismos de busca.</p></div>
+    <div class="card ref"><b>Core Web Vitals</b><span>Google</span><p>Carregamento, responsividade e estabilidade visual como metas de engenharia.</p></div>
+    <div class="card ref"><b>LGPD</b><span>Lei 13.709/2018</span><p>Privacidade e transparência em geolocalização, analytics e gestão de conteúdo.</p></div>
+    <div class="card ref" style="grid-column:span 2"><b>Guias gastronômicos internacionais</b><span>Inspiração de organização</span><p>A lógica de atributos e filtros usada por guias como o Michelin inspira a organização gastronômica. Não criamos classificação, estrelas ou vínculo com qualquer guia.</p></div>
+  </div>
+  <style>.ref{padding:22px 24px}.ref b{display:block;font-size:20px;font-stretch:105%}.ref span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest2);font-weight:700;margin-top:6px}.ref p{font-size:15px!important}</style>
+  <p class="small" style="margin-top:20px;font-size:14px">Referências usadas como orientação de desenvolvimento. A MOT não declara certificações ISO, acreditações ou auditorias de conformidade, e a plataforma não certifica a acessibilidade de estabelecimentos.</p>
+</section>
+
+<!-- 23 ODS -->
+<section class="slide forest">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">23</span></div>
+  <div class="kicker">Desenvolvimento sustentável · Agenda 2030</div>
+  <h2 style="font-size:52px;max-width:1100px">Uma proposta conceitualmente alinhada aos <em>Objetivos de Desenvolvimento Sustentável.</em></h2>
+  <div class="grow"></div>
+  <div class="grid g3">
+    <div class="card ods"><div class="display" style="color:var(--lime)">8</div><h3>Trabalho decente e crescimento econômico</h3><span>Meta 8.9</span><p>Turismo sustentável que gera oportunidades e valoriza cultura e produtos locais — visibilidade para pequenos negócios e produtores.</p></div>
+    <div class="card ods"><div class="display" style="color:var(--lime)">11</div><h3>Cidades e comunidades sustentáveis</h3><span>Meta 11.4</span><p>Proteção e valorização do patrimônio cultural e natural — história, tradições e monumentos divulgados.</p></div>
+    <div class="card ods"><div class="display" style="color:var(--lime)">17</div><h3>Parcerias e meios de implementação</h3><span>Meta 17.17</span><p>Poder público, iniciativa privada, instituições e comunidade aproximados pela tecnologia.</p></div>
+  </div>
+  <style>.ods{padding:28px}.ods .display{font-size:64px;line-height:1;margin-bottom:18px}.ods span{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}.ods p{font-size:16px!important}</style>
+  <p class="small" style="margin-top:22px;font-size:14px">Alinhamento conceitual com a Agenda 2030. A MOT e a solução não possuem certificação SESI ODS nem reconhecimento oficial da ONU.</p>
+</section>
+
+<!-- 24 CASE ABERTURA -->
+<section class="slide photo" style="justify-content:flex-end">
+  <img class="bg" src="assets/jpg/foto-00.jpg" alt="">
+  <div class="shade bottom"></div>
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">24</span></div>
+  <div class="kicker">Capítulo 4 · Case de aplicação</div>
+  <div class="display" style="font-size:92px;line-height:1.25;padding-bottom:6px">Visite Rebouças</div>
+  <p class="lead" style="margin-top:38px;max-width:900px;font-size:21px">Iniciativa privada idealizada pela MOT Group no município de Rebouças, Paraná — benzedeiras, turismo rural, gastronomia, patrimônio histórico, paisagens e pequenos empreendedores.</p>
+  <p class="small" style="margin-top:16px;color:#cfcdc6">Não se trata de contratação pública nem de parceria oficial com a Prefeitura de Rebouças.</p>
+  <span class="credit">Estação ferroviária histórica · Rebouças</span>
+</section>
+
+<!-- 25 CASE PILARES -->
+<section class="slide">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">25</span></div>
+  <div class="kicker">Visite Rebouças · Cinco pilares</div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <h2 style="font-size:52px;max-width:880px">Um projeto construído a partir do <em>território.</em></h2>
+    <p class="small" style="max-width:440px;font-size:16px">O case demonstra capacidade de personalização — não é um template a ser replicado visualmente em outros municípios.</p>
+  </div>
+  <div class="grid g5" style="margin-top:40px;gap:14px;flex:1">
+    <div class="pil"><img src="assets/jpg/foto-23.jpg" alt=""><div><span class="num">01</span><h3>Turismo rural</h3><p>Propriedades, paisagens e experiências do interior como novas fontes de renda.</p></div></div>
+    <div class="pil"><img src="assets/jpg/foto-38.jpg" alt=""><div><span class="num">02</span><h3>Cultura e patrimônio</h3><p>História, benzedeiras, tradições, gastronomia e identidade.</p></div></div>
+    <div class="pil"><img src="assets/jpg/foto-gumeiro.jpg" alt=""><div><span class="num">03</span><h3>Economia local</h3><p>Comerciantes, produtores, artesãos, hospedagens e pequenos negócios.</p></div></div>
+    <div class="pil"><img src="assets/jpg/foto-12.jpg" alt=""><div><span class="num">04</span><h3>Visibilidade digital</h3><p>Tecnologia, comunicação e audiovisual para ampliar o alcance.</p></div></div>
+    <div class="pil"><img src="assets/jpg/foto-18.jpg" alt=""><div><span class="num">05</span><h3>Desenvolvimento coletivo</h3><p>Empresas, instituições, comunidade e poder público próximos.</p></div></div>
+  </div>
+  <style>.pil{display:flex;flex-direction:column;gap:16px;min-height:0}.pil img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:16px}.pil h3{font-size:20px;margin-top:6px}.pil p{font-size:15px;line-height:1.45;color:var(--muted);margin-top:6px}</style>
+</section>
+
+<!-- 26 CASE TELAS -->
+<section class="slide dark">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">26</span></div>
+  <div class="row" style="gap:44px;flex:1">
+    <div style="flex:.62;display:flex;flex-direction:column">
+      <div class="kicker">Visite Rebouças · MVP</div>
+      <h2 style="font-size:46px">Identidade própria: o interior, as benzedeiras, a história da estação.</h2>
+      <p class="lead" style="margin-top:20px;font-size:18px">Categorias, narrativa e linguagem visual nascidas de Rebouças — que não seriam as mesmas em outra cidade.</p>
+      <div class="grow"></div>
+      <p class="small" style="font-size:14px">Telas do MVP navegável do case. Pontos do mapa, atributos e pacotes aparecem como demonstração.</p>
+    </div>
+    <div style="flex:1.38;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:14px">
+      <div class="shot" style="grid-row:span 2"><img src="assets/jpg/platform-desktop.jpg" alt=""></div>
+      <div class="shot"><img src="assets/jpg/desktop-historia.jpg" alt=""></div>
+      <div class="shot"><img src="assets/jpg/desktop-turismo-rural.jpg" alt=""></div>
+    </div>
+  </div>
+  <style>.shot{border-radius:14px;overflow:hidden;border:1px solid #333;background:#222;min-height:0}.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}</style>
+</section>
+
+<!-- 27 STATUS -->
+<section class="slide light">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">27</span></div>
+  <div class="kicker">Transparência</div>
+  <h2 style="font-size:50px">O que já existe, o que está previsto e o que é <em>sob medida.</em></h2>
+  <div class="grid g3" style="margin-top:38px;gap:18px">
+    <div class="card stc"><span class="st ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Demonstrado no case</span>
+      <ul class="list"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Identidade visual e narrativa próprias</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Seções personalizadas: rural, gastronomia, hospedagem, história, benzedeiras</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Linha do tempo e fotografias históricas</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mapa interativo (pontos de demonstração)</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Atributos de gastronomia (prévia ilustrativa)</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Experiência responsiva desktop e mobile</li></ul></div>
+    <div class="card stc"><span class="st plan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Funcionalidade prevista</span>
+      <ul class="list"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Roteiros personalizados</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Geolocalização e atrações próximas</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>CMS para a prefeitura</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Dashboard e relatórios de indicadores</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Sistema completo de atributos de hospedagem</li></ul></div>
+    <div class="card stc"><span class="st custom"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Definido por município</span>
+      <ul class="list"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Categorias e arquitetura de informação</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Quantidade de pontos mapeados</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Volume de produção audiovisual</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Materiais de lançamento</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Traduções (opcional)</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Hospedagem, domínio e continuidade</li></ul></div>
+  </div>
+  <div class="grow"></div><p class="small" style="font-size:15px">Funcionalidades previstas são apresentadas conforme seu estágio real de desenvolvimento. Escopo final definido em proposta comercial e contrato.</p>
+  <style>.stc{padding:26px 26px}.stc .list{margin-top:26px;gap:16px}.stc .list li{font-size:18px}.stc:nth-child(2) .list li .ic{color:#0a1f9e}.stc:nth-child(3) .list li .ic{color:#6d6c0c}</style>
+</section>
+
+<!-- 28 MODELO -->
+<section class="slide dark">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">28</span></div>
+  <div class="row" style="gap:60px;flex:1">
+    <div style="flex:.75;display:flex;flex-direction:column">
+      <div class="kicker">Modelo de fornecimento</div>
+      <h2 style="font-size:50px">Licenciamento de tecnologia com experiência <em>personalizada.</em></h2>
+      <p class="lead" style="margin-top:22px;font-size:19px">A MOT mantém a infraestrutura, a metodologia e os componentes reutilizáveis. Cada município recebe uma experiência própria.</p>
+      <div class="grow"></div>
+      <p class="small" style="font-size:14px">Direitos sobre informações e materiais, portabilidade de conteúdos, hospedagem, domínio, backups e continuidade após o período inicial são definidos em proposta e contrato. Traduções (inglês, espanhol e outros idiomas) como serviço opcional.</p>
+    </div>
+    <div style="flex:1.25;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:center">
+      <div class="dl"><b>Estratégia</b><span>Diagnóstico do município</span><span>Planejamento estratégico</span><span>Identidade turística digital</span><span>Arquitetura de informação</span></div>
+      <div class="dl"><b>Conteúdo e imagem</b><span>Mapeamento de atrativos</span><span>Organização de conteúdos</span><span>Produção audiovisual</span><span>Imagens aéreas</span><span>Materiais de lançamento</span></div>
+      <div class="dl"><b>Tecnologia</b><span>Personalização da plataforma</span><span>Mapas interativos</span><span>Sistema de atributos</span><span>Dashboard e relatórios</span><span>CMS, conforme escopo</span></div>
+      <div class="dl" style="grid-column:span 3;flex-direction:row;align-items:center;gap:22px;background:var(--lime);color:var(--ink);border-color:var(--lime)"><span class="display" style="font-size:44px;color:var(--ink);border:0;padding:0">24m</span><div><b style="color:var(--ink)">Manutenção técnica + atualização de conteúdos</b><div style="font-size:15px;margin-top:4px">Acompanhamento profissional por dois anos após a implantação.</div></div></div>
+    </div>
+  </div>
+  <style>.dl{display:flex;flex-direction:column;gap:9px;background:var(--ink2);border:1px solid #2f2f2c;border-radius:18px;padding:22px}.dl b{font-size:18px;margin-bottom:6px;color:var(--lime)}.dl span{font-size:15px;color:#cfcdc6;padding-top:9px;border-top:1px solid #2f2f2c}</style>
+</section>
+
+<!-- 29 PROCESSO -->
+<section class="slide">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">29</span></div>
+  <div class="kicker">Processo de implantação</div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <h2 style="font-size:52px;max-width:900px">Do diagnóstico à operação, em <em>oito etapas.</em></h2>
+    <p class="small" style="max-width:380px;font-size:16px">Cronograma personalizado conforme a dimensão e a complexidade do município.</p>
+  </div>
+  <div style="flex:1;margin:34px 0 46px;min-height:0;position:relative"><img class="img" src="assets/jpg/foto-05.jpg" alt="" style="object-position:center 60%"><span class="credit" style="right:18px;bottom:14px">Acesso a Rebouças · imagem aérea</span></div>
+  <div class="tl">
+    <div><span class="num">01</span><h3>Diagnóstico</h3><p>Características, objetivos turísticos e necessidades.</p></div>
+    <div><span class="num">02</span><h3>Estratégia</h3><p>Experiência, públicos, prioridades e categorias.</p></div>
+    <div><span class="num">03</span><h3>Identidade territorial</h3><p>Linguagem digital a partir da cultura e da história.</p></div>
+    <div><span class="num">04</span><h3>Mapeamento e audiovisual</h3><p>Atrativos organizados, fotos, vídeos e drone.</p></div>
+    <div><span class="num">05</span><h3>Desenvolvimento</h3><p>Plataforma, mapas, atributos e recursos.</p></div>
+    <div><span class="num">06</span><h3>Validação</h3><p>Revisão técnica, conteúdos e usabilidade.</p></div>
+    <div><span class="num">07</span><h3>Lançamento</h3><p>Publicação e materiais de comunicação.</p></div>
+    <div class="last"><span class="num">08</span><h3>Operação e evolução</h3><p>Manutenção, atualizações e indicadores por 24 meses.</p></div>
+  </div>
+  <style>.tl{display:grid;grid-template-columns:repeat(8,1fr);gap:14px;position:relative;padding-top:38px}.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}.tl > div{position:relative}.tl > div::before{content:"";position:absolute;top:-36px;left:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--forest2)}.tl .last::before{background:var(--lime);border-color:var(--ink)}.tl h3{font-size:19px;margin-top:10px}.tl p{font-size:14px;line-height:1.45;color:var(--muted);margin-top:8px}</style>
+  </section>
+
+<!-- 30 INVESTIMENTO -->
+<section class="slide forest">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">30</span></div>
+  <div class="row" style="gap:70px;flex:1">
+    <div style="flex:1;display:flex;flex-direction:column">
+      <div class="kicker">Investimento</div>
+      <h2 style="font-size:54px">Cada município é diferente. <em>A proposta também.</em></h2>
+      <p class="lead" style="margin-top:24px;font-size:20px">Não trabalhamos com tabela fechada. O investimento é definido a partir de um diagnóstico — para que a solução tenha o tamanho certo para a sua cidade.</p>
+      <div class="grow"></div>
+      <div style="display:flex;align-items:center;gap:16px;font-size:20px;font-weight:600">
+        <span class="pill" style="background:var(--lime);color:var(--ink);border-color:var(--lime)">1 · Conversa inicial</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="pill" style="background:transparent;color:var(--paper);border-color:rgba(255,255,255,.3)">2 · Diagnóstico</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="pill" style="background:transparent;color:var(--paper);border-color:rgba(255,255,255,.3)">3 · Proposta personalizada</span>
+      </div>
+    </div>
+    <div style="flex:.85;display:flex;flex-direction:column;justify-content:center">
+      <div class="small" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:14px">O que dimensiona o projeto</div>
+      <div class="grid g2" style="gap:10px">
+        <span class="fx">Dimensão territorial</span><span class="fx">Quantidade de atrativos</span><span class="fx">Extensão dos deslocamentos</span><span class="fx">Estrutura turística</span><span class="fx">Número de estabelecimentos</span><span class="fx">Produção audiovisual</span><span class="fx">Volume de conteúdo</span><span class="fx">Complexidade das funcionalidades</span><span class="fx">Nível de personalização</span><span class="fx">Requisitos tecnológicos</span><span class="fx">Materiais de lançamento</span><span class="fx">Idiomas adicionais</span>
+      </div>
+      <style>.fx{display:block;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:16px}</style>
+    </div>
+  </div>
+</section>
+
+<!-- 31 BENEFÍCIOS -->
+<section class="slide light">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">31</span></div>
+  <div class="kicker">Benefícios para a administração municipal</div>
+  <h2 style="font-size:50px;max-width:1150px">Transformar visibilidade em oportunidades para quem <em>vive, trabalha e empreende</em> no município.</h2>
+  <div class="grid g4" style="margin-top:38px;gap:14px;flex:1">
+    <div class="card bn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><h3>Promoção do destino</h3><p>Mais visibilidade turística, identidade territorial fortalecida e descoberta de atrativos facilitada.</p></div>
+    <div class="card bn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg><h3>Economia local</h3><p>Vitrine para empreendedores, produtores e negócios que não têm marketing próprio.</p></div>
+    <div class="card bn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg><h3>Patrimônio e inclusão</h3><p>História e cultura valorizadas; informações que incentivam acessibilidade turística.</p></div>
+    <div class="card bn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><h3>Acervo audiovisual</h3><p>Fotos, vídeos e imagens aéreas profissionais do município.</p></div>
+    <div class="card bn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><h3>Informação centralizada</h3><p>Dados estruturados que facilitam o planejamento do visitante.</p></div>
+    <div class="card bn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><h3>Indicadores</h3><p>Dados complementares sobre o interesse turístico digital.</p></div>
+    <div class="card bn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><h3>Autonomia</h3><p>Gestão própria quando conveniente, sem carregar toda a operação.</p></div>
+    <div class="card bn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><h3>Continuidade</h3><p>Manutenção e acompanhamento profissional por dois anos.</p></div>
+  </div>
+  <style>.bn{padding:22px 22px}.bn .ic{width:32px;height:32px;color:var(--forest2)}.bn h3{font-size:19px;margin-top:14px}.bn p{font-size:15px!important;margin-top:8px!important}</style>
+  <p class="small" style="margin-top:18px;font-size:14px">Benefícios representam objetivos e potencialidades da solução, não garantias automáticas de resultados econômicos.</p>
+</section>
+
+<!-- 32 POSICIONAMENTO -->
+<section class="slide dark" style="justify-content:center">
+  <div class="top"><span class="brand"><img src="../images/logo-mot.svg" alt="">Turismo municipal</span><span class="pg">32</span></div>
+  <div class="kicker">Posicionamento</div>
+  <div style="display:grid;gap:6px">
+    <div class="quote" style="font-size:84px">A tecnologia é o <span style="color:#7a7972">meio.</span></div>
+    <div class="quote" style="font-size:84px">A experiência do visitante é o <span style="color:#9aa0ff">centro.</span></div>
+    <div class="quote" style="font-size:84px">O desenvolvimento do município é o <span style="color:var(--lime)">propósito.</span></div>
+  </div>
+  <p class="lead" style="margin-top:46px;max-width:980px;font-size:20px">Diagnóstico, direção de arte, identidade territorial, UX, engenharia, mapeamento, audiovisual, gestão de conteúdo, dados, lançamento e dois anos de manutenção — em uma solução. Não compare com o preço de um site institucional.</p>
+</section>
+
+<!-- 33 ENCERRAMENTO -->
+<section class="slide photo" style="padding:96px 104px">
+  <img class="bg" src="assets/jpg/foto-11.jpg" alt="">
+  <div class="shade" style="background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.78) 55%,rgba(10,10,10,.4) 100%)"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <img src="../images/logo-mot.svg" alt="MOT Group" style="height:40px">
+    <span class="small" style="letter-spacing:.16em;text-transform:uppercase;color:#d6d4cc">Próximo passo</span>
+  </div>
+  <div class="grow"></div>
+  <div class="row" style="align-items:flex-end;gap:60px">
+    <div style="flex:1">
+      <h1 style="font-size:76px;font-stretch:110%;letter-spacing:-.035em;line-height:1">Vamos tornar o seu município <em>descobrível?</em></h1>
+      <p class="lead" style="margin-top:28px;max-width:820px;font-size:21px">Agende uma conversa com a MOT Group. Realizamos o diagnóstico do seu município e apresentamos uma proposta personalizada.</p>
+      <div style="display:flex;gap:34px;margin-top:36px;font-size:19px;align-items:center;flex-wrap:wrap">
+        <span style="display:flex;gap:10px;align-items:center"><span style="color:var(--lime);font-size:22px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>motgroup.com.br</span>
+        <span style="display:flex;gap:10px;align-items:center;color:#a3a29b"><span style="color:var(--lime);font-size:22px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span>[e-mail comercial]</span>
+        <span style="display:flex;gap:10px;align-items:center;color:#a3a29b"><span style="color:var(--lime);font-size:22px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>[telefone / WhatsApp]</span>
+      </div>
+    </div>
+    <div style="background:#fff;padding:16px;border-radius:18px;text-align:center"><img src="../sale/contato-qr.svg" alt="QR Code motgroup.com.br" style="width:170px;height:170px;display:block"><div style="font-size:12px;color:#141414;margin-top:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">motgroup.com.br</div></div>
+  </div>
+  <p style="margin-top:44px;font-size:17px;color:#cfcdc6;max-width:1100px;border-top:1px solid rgba(255,255,255,.18);padding-top:22px">Não oferecemos apenas um portal turístico. Oferecemos uma solução integrada para melhorar a forma como os municípios são <b style="color:#fff">descobertos, valorizados e explorados.</b></p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.npm-cache/
+*.tsbuildinfo
+.tools/
+
+.env
+.env.*
+.openai/
+output/
+docs/qa/

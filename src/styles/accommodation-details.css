@@ -1,0 +1,203 @@
+.accommodation-section .stays-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.accommodation-section .stay {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.accommodation-section .stay-1 {
+  padding-top: 0;
+}
+
+.accommodation-section .stay-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.accommodation-section .stay-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.accommodation-section .stay-copy {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.accommodation-section .stay-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+}
+
+.accommodation-section .stay-summary h3 {
+  font-family: var(--serif);
+  font-size: 25px;
+  line-height: 1.12;
+  margin: 0;
+  max-width: none;
+  min-height: 0;
+}
+
+.accommodation-section .stay-rate {
+  text-align: right;
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 140px;
+}
+
+.accommodation-section .stay-rate-caption {
+  font-size: 12px;
+  font-family: var(--sans);
+  color: #5c665a;
+}
+
+.accommodation-section .stay-rate-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.accommodation-section .stay-rate-value strong {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--forest);
+}
+
+.accommodation-section .stay-rate-value span {
+  font-size: 12px;
+  font-family: var(--sans);
+  margin-top: 3px;
+  color: #5c665a;
+}
+
+.accommodation-section .stay-amenities {
+  margin: 14px 0 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  list-style: none;
+}
+
+.accommodation-section .stay-amenities li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.3;
+  min-width: 0;
+  color: var(--forest);
+}
+
+.accommodation-section .stay-amenities svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.accommodation-section .stay-description {
+  margin: 12px 0 0;
+  max-width: none;
+  min-height: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #576152;
+}
+
+.accommodation-section .stay-demo-note {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  max-width: none;
+  color: #5c665a;
+}
+
+.accommodation-section .stay-actions {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.accommodation-section .stay-actions button {
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--forest);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1100px) {
+  .accommodation-section .stay-amenities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .accommodation-section .stay-summary {
+    gap: 12px;
+  }
+
+  .accommodation-section .stay-summary h3 {
+    font-size: 22px;
+  }
+
+  .accommodation-section .stay-rate-value strong {
+    font-size: 38px;
+  }
+
+  .accommodation-section .stay-rate {
+    min-width: 115px;
+  }
+}
+
+@media (max-width: 767px) {
+  .accommodation-section .stays-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .accommodation-section .stay-copy {
+    padding: 16px;
+  }
+
+  .accommodation-section .stay-summary h3 {
+    font-size: 22px;
+  }
+
+  .accommodation-section .stay-rate-value strong {
+    font-size: 36px;
+  }
+
+  .accommodation-section .stay-rate {
+    min-width: 112px;
+  }
+
+  .accommodation-section .stay-amenities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

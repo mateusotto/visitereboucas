@@ -1,0 +1,943 @@
+{
+  "pages": [
+    {
+      "number": 1,
+      "key": "cover",
+      "theme": "photo",
+      "eyebrow": "PREFEITURA DE RIO AZUL",
+      "title": "Uma nova experiência turística para Rio Azul.",
+      "paragraphs": [
+        "Estratégia, tecnologia e experiências digitais para o desenvolvimento turístico municipal."
+      ],
+      "items": [],
+      "groups": [],
+      "image": "/sale/images/territorio-hero-ai.webp"
+    },
+    {
+      "number": 2,
+      "key": "about",
+      "hidden": true,
+      "theme": "light",
+      "eyebrow": "QUEM SOMOS",
+      "title": "Estratégia, criatividade e tecnologia para transformar possibilidades em oportunidades.",
+      "paragraphs": [
+        "A MOT Group é um grupo de negócios guiado por tecnologia que combina estratégia, comunicação visual e proximidade humana para resolver desafios e criar novas oportunidades.",
+        "Unimos diferentes competências para desenvolver soluções que conectam pessoas, organizações e territórios."
+      ],
+      "items": [
+        {
+          "label": "Strategy",
+          "detail": "Estratégia e comunicação.",
+          "icon": "Compass"
+        },
+        {
+          "label": "Visuals",
+          "detail": "Produção visual e audiovisual.",
+          "icon": "Camera"
+        },
+        {
+          "label": "Tech Labs",
+          "detail": "Tecnologia e inovação.",
+          "icon": "Code2"
+        }
+      ],
+      "groups": [],
+      "callout": "Três competências. Uma solução integrada para o desenvolvimento turístico municipal."
+    },
+    {
+      "number": 3,
+      "key": "economy",
+      "theme": "dark",
+      "eyebrow": "TURISMO COMO MOTOR ECONÔMICO",
+      "title": "O turismo não movimenta apenas visitantes. Movimenta economias.",
+      "paragraphs": [
+        "Quando um visitante chega a um município, sua experiência envolve diferentes setores da economia: alimentação, hospedagem, comércio, transporte, produção artesanal e serviços. O desenvolvimento turístico cria oportunidades para fortalecer empreendedores locais, valorizar comunidades e diversificar as fontes de renda do município."
+      ],
+      "items": [
+        {
+          "label": "Visitante",
+          "icon": "Users"
+        },
+        {
+          "label": "Gastronomia",
+          "icon": "Utensils"
+        },
+        {
+          "label": "Hospedagem",
+          "icon": "BedDouble"
+        },
+        {
+          "label": "Comércio",
+          "icon": "Store"
+        },
+        {
+          "label": "Experiências",
+          "icon": "Compass"
+        },
+        {
+          "label": "Economia local",
+          "icon": "TrendingUp"
+        }
+      ],
+      "groups": [],
+      "callout": "Quanto mais fácil for descobrir um destino, maior poderá ser seu potencial de atrair visitantes."
+    },
+    {
+      "number": 4,
+      "key": "challenge",
+      "theme": "light",
+      "eyebrow": "O DESAFIO DOS MUNICÍPIOS",
+      "title": "Ter potencial turístico não é suficiente. É preciso torná-lo descobrível.",
+      "paragraphs": [
+        "Muitos municípios possuem paisagens, tradições, atrativos e experiências com grande potencial turístico, mas enfrentam dificuldades para apresentar essas oportunidades de maneira organizada, atrativa e acessível.",
+        "Informações descentralizadas, experiências digitais pouco intuitivas e conteúdos visuais insuficientes podem dificultar a descoberta do destino."
+      ],
+      "items": [
+        {
+          "label": "Informações turísticas fragmentadas.",
+          "icon": "Layers"
+        },
+        {
+          "label": "Baixa diferenciação digital.",
+          "icon": "Palette"
+        },
+        {
+          "label": "Dificuldade de planejamento da visita.",
+          "icon": "Route"
+        },
+        {
+          "label": "Pouca integração entre turismo e economia local.",
+          "icon": "Network"
+        }
+      ],
+      "groups": []
+    },
+    {
+      "number": 5,
+      "key": "solution",
+      "theme": "blue",
+      "eyebrow": "NOSSA SOLUÇÃO",
+      "title": "Não criamos apenas portais. Criamos experiências que aproximam pessoas de destinos.",
+      "paragraphs": [
+        "A MOT Group desenvolve plataformas turísticas personalizadas que conectam a identidade cultural de cada município às necessidades reais de seus visitantes.",
+        "Integramos tecnologia, design, produção audiovisual, mapeamento turístico e gestão de conteúdo em uma única solução."
+      ],
+      "items": [
+        {
+          "label": "Estratégia turística digital.",
+          "icon": "Compass"
+        },
+        {
+          "label": "Identidade territorial.",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Design e experiência do usuário.",
+          "icon": "Palette"
+        },
+        {
+          "label": "Tecnologia e desenvolvimento.",
+          "icon": "Code2"
+        },
+        {
+          "label": "Produção audiovisual publicitária.",
+          "icon": "Camera"
+        },
+        {
+          "label": "Gestão e evolução contínua.",
+          "icon": "Settings"
+        }
+      ],
+      "groups": [],
+      "callout": "Desenvolvida sob medida para cada município."
+    },
+    {
+      "number": 6,
+      "key": "generic",
+      "theme": "light",
+      "eyebrow": "O PROBLEMA DAS PLATAFORMAS GENÉRICAS",
+      "title": "Uma cidade única não deveria ter uma experiência digital genérica.",
+      "paragraphs": [
+        "A utilização de templates padronizados e ferramentas automatizadas sem direção de arte, estratégia e controle de qualidade pode resultar em plataformas que apenas organizam informações, sem explorar o potencial emocional e cultural do destino.",
+        "O problema não está na tecnologia utilizada, mas na ausência de uma estratégia que transforme informações em uma experiência relevante."
+      ],
+      "items": [
+        {
+          "label": "Layout convencional.",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Categorias padronizadas.",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Identidade pouco representativa.",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Elementos repetitivos.",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Estrutura de catálogo.",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Pouca narrativa visual.",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Hierarquia limitada.",
+          "icon": "MapPin"
+        }
+      ],
+      "groups": [],
+      "note": "Representação conceitual. Sem referência a municípios ou plataformas reais."
+    },
+    {
+      "number": 7,
+      "key": "difference",
+      "theme": "dark",
+      "eyebrow": "A DIFERENÇA MOT",
+      "title": "Não adaptamos municípios à nossa tecnologia. Adaptamos nossa tecnologia à identidade de cada município.",
+      "paragraphs": [],
+      "items": [],
+      "groups": [
+        {
+          "title": "Plataforma genérica",
+          "items": [
+            "Template replicado.",
+            "Identidade visual limitada.",
+            "Estrutura convencional.",
+            "Categorias predefinidas.",
+            "Conteúdo predominantemente informativo."
+          ]
+        },
+        {
+          "title": "Solução MOT",
+          "items": [
+            "Direção de arte personalizada.",
+            "Identidade territorial.",
+            "Experiência centrada no visitante.",
+            "Seções desenvolvidas sob medida.",
+            "Produção audiovisual original.",
+            "Narrativa cultural e turística."
+          ]
+        }
+      ],
+      "image": "/presentation/platform-desktop.webp",
+      "note": "Case Visite Rebouças. Captura real do MVP; a solução contratada é definida conforme o diagnóstico."
+    },
+    {
+      "number": 8,
+      "key": "territory",
+      "theme": "light",
+      "eyebrow": "IDENTIDADE TERRITORIAL",
+      "title": "Cada território possui uma história. Cada plataforma deve expressá-la.",
+      "paragraphs": [
+        "Nosso processo de desenvolvimento considera o contexto histórico, cultural, econômico e geográfico de cada município.",
+        "A identidade da plataforma é construída a partir das características que tornam aquele território único."
+      ],
+      "items": [
+        {
+          "label": "História e patrimônio.",
+          "icon": "Landmark"
+        },
+        {
+          "label": "Tradições culturais.",
+          "icon": "HeartHandshake"
+        },
+        {
+          "label": "Arquitetura local.",
+          "icon": "Building2"
+        },
+        {
+          "label": "Paisagens e características naturais.",
+          "icon": "Trees"
+        },
+        {
+          "label": "Gastronomia.",
+          "icon": "Utensils"
+        },
+        {
+          "label": "Vocação econômica.",
+          "icon": "Store"
+        },
+        {
+          "label": "Identidade da comunidade.",
+          "icon": "Users"
+        }
+      ],
+      "groups": [],
+      "image": "/sale/images/serra-natureza-conceitual-ai-048.png",
+      "secondaryImage": "/sale/images/historia-cultura-conceitual-ai-048.png",
+      "note": "Estudos conceituais de linguagem visual com imagens ilustrativas geradas por IA. A personalização vai além de logos, textos e cores."
+    },
+    {
+      "number": 9,
+      "key": "journey",
+      "theme": "blue",
+      "eyebrow": "NOSSA METODOLOGIA",
+      "title": "O turista está no centro de todas as nossas decisões.",
+      "paragraphs": [
+        "Tourist-Centered Design — TCD",
+        "Uma abordagem de design orientada à jornada do visitante."
+      ],
+      "items": [
+        {
+          "label": "Descobrir",
+          "detail": "Facilitar o primeiro contato com o destino.",
+          "icon": "Search"
+        },
+        {
+          "label": "Despertar interesse",
+          "detail": "Utilizar conteúdo visual e narrativas para estimular a vontade de conhecer o município.",
+          "icon": "Eye"
+        },
+        {
+          "label": "Planejar",
+          "detail": "Disponibilizar informações claras sobre hospedagem, gastronomia, atrativos e experiências.",
+          "icon": "CalendarDays"
+        },
+        {
+          "label": "Explorar",
+          "detail": "Facilitar a localização, navegação e organização dos roteiros turísticos.",
+          "icon": "Route"
+        },
+        {
+          "label": "Vivenciar",
+          "detail": "Conectar o visitante às experiências e aos empreendedores locais.",
+          "icon": "HeartHandshake"
+        },
+        {
+          "label": "Compartilhar",
+          "detail": "Facilitar o compartilhamento das experiências e a recomendação do destino.",
+          "icon": "Share2"
+        }
+      ],
+      "groups": [],
+      "note": "Metodologia própria proposta pela MOT. Fluxos, botões, categorias e funcionalidades orientados às necessidades do visitante; sem certificação externa."
+    },
+    {
+      "number": 10,
+      "key": "history",
+      "theme": "light",
+      "eyebrow": "HISTÓRIA, MEMÓRIA E PATRIMÔNIO",
+      "title": "Conhecer um destino também é conhecer sua história.",
+      "paragraphs": [
+        "Valorizamos a memória dos municípios por meio de experiências digitais que apresentam sua formação histórica, seus monumentos, personagens, tradições e patrimônios culturais.",
+        "Organizamos essas informações de maneira visual, acessível e editorial, aproximando visitantes da identidade local."
+      ],
+      "items": [
+        {
+          "label": "Linhas do tempo interativas.",
+          "icon": "Route"
+        },
+        {
+          "label": "Monumentos históricos.",
+          "icon": "Landmark"
+        },
+        {
+          "label": "Patrimônio arquitetônico.",
+          "icon": "Building2"
+        },
+        {
+          "label": "Tradições e manifestações culturais.",
+          "icon": "HeartHandshake"
+        },
+        {
+          "label": "Fotografias históricas.",
+          "icon": "Camera"
+        },
+        {
+          "label": "Contextualização dos pontos turísticos.",
+          "icon": "BookOpen"
+        }
+      ],
+      "groups": [],
+      "image": "/images/reboucas-ferrovia-1983.webp",
+      "note": "O município fornece informações históricas, documentos e validações. A MOT realiza organização editorial, tratamento visual, estruturação digital e publicação. Foto: Aderbal Pavloski, 1983; acervo disponibilizado no projeto."
+    },
+    {
+      "number": 11,
+      "key": "categories",
+      "theme": "dark",
+      "eyebrow": "MAPEAMENTO PERSONALIZADO",
+      "title": "O que torna sua cidade especial merece uma seção própria.",
+      "paragraphs": [
+        "Não utilizamos uma estrutura rígida de categorias turísticas. Cada município recebe uma arquitetura de informação personalizada, considerando suas vocações, características e experiências disponíveis."
+      ],
+      "items": [],
+      "groups": [
+        {
+          "title": "Vocação religiosa e cultural",
+          "items": [
+            "Turismo religioso.",
+            "Patrimônio histórico.",
+            "Experiências culturais.",
+            "Eventos e festividades."
+          ]
+        },
+        {
+          "title": "Vocação para o ar livre",
+          "items": [
+            "Ecoturismo.",
+            "Turismo de aventura.",
+            "Turismo rural."
+          ]
+        },
+        {
+          "title": "Sabores, encontros e negócios",
+          "items": [
+            "Gastronomia.",
+            "Artesanato.",
+            "Turismo de negócios."
+          ]
+        }
+      ],
+      "note": "Composições conceituais: um destino religioso pede uma estrutura diferente de um município com vocação para ecoturismo ou turismo rural."
+    },
+    {
+      "number": 12,
+      "key": "food",
+      "theme": "light",
+      "eyebrow": "GASTRONOMIA E IDENTIDADE LOCAL",
+      "title": "Informações que ajudam o turista a escolher melhor.",
+      "paragraphs": [
+        "Desenvolvemos um sistema padronizado de atributos turísticos, utilizando iconografia e informações estruturadas para facilitar a identificação das características de cada estabelecimento."
+      ],
+      "items": [],
+      "groups": [
+        {
+          "title": "Identidade local",
+          "items": [
+            "Produtos da agricultura familiar.",
+            "Produção artesanal.",
+            "Culinária regional.",
+            "Comida caseira.",
+            "Produtos locais."
+          ]
+        },
+        {
+          "title": "Preferências alimentares",
+          "items": [
+            "Opções vegetarianas.",
+            "Opções veganas.",
+            "Opções sem lactose.",
+            "Opções sem glúten.",
+            "Informações sobre alergênicos."
+          ]
+        },
+        {
+          "title": "Acessibilidade e comodidades",
+          "items": [
+            "Entrada acessível.",
+            "Banheiro acessível.",
+            "Estacionamento.",
+            "Área externa.",
+            "Pet friendly.",
+            "Espaço infantil."
+          ]
+        }
+      ],
+      "image": "/sale/images/gastronomia-artesanal-ai.webp",
+      "note": "Atributos fornecidos ou validados pelos estabelecimentos. Foto ilustrativa gerada por IA e mockup conceitual. Opções alimentares não garantem ausência de contaminação cruzada ou segurança médica."
+    },
+    {
+      "number": 13,
+      "key": "stay",
+      "theme": "blue",
+      "eyebrow": "HOTELARIA E HOSPEDAGENS",
+      "title": "Planejar a estadia deve fazer parte da experiência.",
+      "paragraphs": [
+        "A plataforma apresenta informações estruturadas sobre hospedagens, permitindo que os visitantes identifiquem opções compatíveis com suas necessidades e preferências."
+      ],
+      "items": [
+        {
+          "label": "Wi-Fi.",
+          "icon": "Wifi"
+        },
+        {
+          "label": "Café da manhã.",
+          "icon": "Coffee"
+        },
+        {
+          "label": "Estacionamento.",
+          "icon": "ParkingCircle"
+        },
+        {
+          "label": "Área externa.",
+          "icon": "Trees"
+        },
+        {
+          "label": "Climatização.",
+          "icon": "Snowflake"
+        },
+        {
+          "label": "Acessibilidade.",
+          "icon": "Accessibility"
+        },
+        {
+          "label": "Ambiente familiar.",
+          "icon": "Users"
+        },
+        {
+          "label": "Pet friendly.",
+          "icon": "Dog"
+        },
+        {
+          "label": "Piscina.",
+          "icon": "Waves"
+        },
+        {
+          "label": "Informações de contato.",
+          "icon": "Phone"
+        },
+        {
+          "label": "Localização.",
+          "icon": "MapPin"
+        }
+      ],
+      "groups": [],
+      "image": "/images/pdf-05-00.webp",
+      "note": "Mockup conceitual. As comodidades devem ser validadas pelo estabelecimento; não representam classificação hoteleira oficial ou certificação."
+    },
+    {
+      "number": 14,
+      "key": "map",
+      "theme": "light",
+      "eyebrow": "MAPAS E EXPLORAÇÃO",
+      "title": "Transformamos pontos turísticos em possibilidades de exploração.",
+      "paragraphs": [
+        "A plataforma integra os atrativos, hospedagens, estabelecimentos gastronômicos e experiências do município em uma interface de navegação geográfica.",
+        "O visitante pode explorar os pontos turísticos considerando sua localização, interesses e proximidade com outros atrativos."
+      ],
+      "items": [
+        {
+          "label": "Mapa interativo.",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Pontos turísticos georreferenciados.",
+          "icon": "Compass"
+        },
+        {
+          "label": "Filtros por categoria.",
+          "icon": "Layers"
+        },
+        {
+          "label": "Localização do visitante mediante autorização.",
+          "icon": "Users"
+        },
+        {
+          "label": "Identificação de atrativos próximos.",
+          "icon": "Search"
+        },
+        {
+          "label": "Organização de roteiros personalizados.",
+          "icon": "Route"
+        },
+        {
+          "label": "Direcionamento para aplicativos de navegação.",
+          "icon": "Smartphone"
+        }
+      ],
+      "groups": [],
+      "note": "Mapa conceitual, sem escala ou localização real. A solução busca reduzir as dificuldades de navegação e facilitar o planejamento da visita."
+    },
+    {
+      "number": 15,
+      "key": "engineering",
+      "theme": "dark",
+      "eyebrow": "ENGENHARIA E PERFORMANCE",
+      "title": "Uma experiência bonita precisa ser também rápida, acessível e funcional.",
+      "paragraphs": [
+        "Nossas plataformas são desenvolvidas considerando não apenas a estética, mas também a qualidade técnica e a experiência de navegação.",
+        "Seguimos todas as regras da Lei Geral de Proteção de Dados (LGPD) no tratamento de dados pessoais."
+      ],
+      "items": [
+        {
+          "label": "Performance e velocidade.",
+          "icon": "Zap"
+        },
+        {
+          "label": "Design responsivo.",
+          "icon": "Smartphone"
+        },
+        {
+          "label": "Acessibilidade digital.",
+          "icon": "Accessibility"
+        },
+        {
+          "label": "Usabilidade.",
+          "icon": "Users"
+        },
+        {
+          "label": "SEO e descoberta orgânica.",
+          "icon": "Search"
+        },
+        {
+          "label": "Segurança, privacidade e LGPD.",
+          "icon": "ShieldCheck"
+        }
+      ],
+      "groups": [
+        {
+          "title": "Referências técnicas",
+          "items": [
+            "Core Web Vitals.",
+            "WCAG 2.2.",
+            "Schema.org.",
+            "Boas práticas de SEO.",
+            "Design centrado no usuário.",
+            "Proteção de dados e LGPD."
+          ]
+        }
+      ],
+      "note": "As referências técnicas orientam o desenvolvimento. Não representam pontuações de testes ou certificações externas."
+    },
+    {
+      "number": 16,
+      "key": "references",
+      "theme": "light",
+      "eyebrow": "REFERÊNCIAS INTERNACIONAIS",
+      "title": "Tecnologia orientada por boas práticas e referências internacionais.",
+      "paragraphs": [],
+      "items": [
+        {
+          "label": "ISO 21902:2021",
+          "badge": "ISO",
+          "icon": "Globe2",
+          "detail": "Turismo acessível: requisitos e recomendações para ampliar o acesso às experiências turísticas.",
+          "href": "https://www.iso.org/standard/72126.html"
+        },
+        {
+          "label": "ABNT NBR 9050",
+          "badge": "ABNT",
+          "icon": "Building2",
+          "detail": "Acessibilidade em edificações, mobiliário, espaços e equipamentos urbanos.",
+          "href": "https://www.abntcatalogo.com.br/"
+        },
+        {
+          "label": "WCAG 2.2",
+          "badge": "WCAG",
+          "icon": "Accessibility",
+          "detail": "Diretrizes de acessibilidade para conteúdo digital.",
+          "href": "https://www.w3.org/TR/WCAG22/"
+        },
+        {
+          "label": "Schema.org",
+          "badge": "Schema.org",
+          "icon": "Code2",
+          "detail": "Estruturação semântica de atrativos, restaurantes, hospedagens e estabelecimentos.",
+          "href": "https://schema.org/TouristAttraction"
+        },
+        {
+          "label": "Guias gastronômicos internacionais",
+          "badge": "Gastronomia",
+          "icon": "Utensils",
+          "detail": "Organização de atributos, preferências alimentares e comodidades; referência de práticas encontradas no Guia Michelin.",
+          "href": "https://guide.michelin.com/gr/en/restaurants/vegetarian_menu"
+        },
+        {
+          "label": "Google Core Web Vitals",
+          "badge": "Web Vitals",
+          "icon": "Zap",
+          "detail": "Referências de experiência e desempenho de páginas web: LCP, INP e CLS.",
+          "href": "https://developers.google.com/search/docs/appearance/core-web-vitals"
+        }
+      ],
+      "groups": [],
+      "note": "As referências orientam o desenvolvimento e a organização das informações. Não representam certificações, acreditações ou vínculos oficiais da MOT Group com as organizações citadas."
+    },
+    {
+      "number": 17,
+      "key": "visuals",
+      "theme": "dark",
+      "eyebrow": "PRODUÇÃO AUDIOVISUAL PUBLICITÁRIA",
+      "title": "Antes de visitar um destino, as pessoas precisam desejar conhecê-lo.",
+      "paragraphs": [
+        "A produção audiovisual publicitária é parte fundamental da nossa solução. Desenvolvemos conteúdos visuais originais que valorizam as características do território, despertam interesse e apresentam o município com linguagem publicitária e direção de arte."
+      ],
+      "items": [
+        {
+          "label": "Captação audiovisual em 4K.",
+          "icon": "Camera"
+        },
+        {
+          "label": "Câmeras para produção publicitária.",
+          "icon": "Camera"
+        },
+        {
+          "label": "Fotografias publicitárias.",
+          "icon": "Camera"
+        },
+        {
+          "label": "Imagens aéreas com drone.",
+          "icon": "Compass"
+        },
+        {
+          "label": "Paisagens e atrativos.",
+          "icon": "Trees"
+        },
+        {
+          "label": "Fotografia gastronômica.",
+          "icon": "Utensils"
+        },
+        {
+          "label": "Registro de hospedagens.",
+          "icon": "BedDouble"
+        },
+        {
+          "label": "Fotografia arquitetônica.",
+          "icon": "Building2"
+        },
+        {
+          "label": "Tratamento de imagens.",
+          "icon": "Palette"
+        },
+        {
+          "label": "Edição e direção de arte.",
+          "icon": "Monitor"
+        }
+      ],
+      "groups": [],
+      "image": "/images/foto-01.webp",
+      "secondaryImage": "/images/foto-gumeiro.webp",
+      "note": "Diárias, locais e materiais definidos conforme o município. Drone sujeito aos requisitos legais e condições operacionais. Imagens desta composição: acervo disponibilizado para Visite Rebouças; não constituem comprovação de captação pela MOT."
+    },
+    {
+      "number": 18,
+      "key": "management",
+      "theme": "blue",
+      "eyebrow": "GESTÃO E AUTONOMIA",
+      "title": "Uma plataforma viva, com acompanhamento profissional.",
+      "paragraphs": [
+        "O turismo está em constante transformação. Novos estabelecimentos surgem, eventos são realizados e informações precisam ser atualizadas.",
+        "Nossa solução contempla 24 meses de manutenção técnica e gestão de conteúdo."
+      ],
+      "items": [],
+      "groups": [
+        {
+          "title": "Gestão MOT",
+          "items": [
+            "Atualização de informações.",
+            "Cadastro de atrativos e estabelecimentos.",
+            "Atualização de eventos.",
+            "Organização de conteúdos.",
+            "Manutenção técnica.",
+            "Correções e acompanhamento da plataforma."
+          ]
+        },
+        {
+          "title": "Autonomia municipal",
+          "items": [
+            "Acesso administrativo.",
+            "Possibilidade de edição de conteúdos.",
+            "Atualização de informações pelo município.",
+            "Gestão de permissões.",
+            "Treinamento para utilização do sistema."
+          ]
+        }
+      ],
+      "callout": "24 meses",
+      "note": "CMS previsto na solução; mockup conceitual. A autonomia é complementar e não retira da MOT a responsabilidade pela gestão contratada durante os 24 meses."
+    },
+    {
+      "number": 19,
+      "key": "intelligence",
+      "theme": "light",
+      "eyebrow": "INTELIGÊNCIA E INDICADORES",
+      "title": "Dados para compreender o interesse turístico pelo município.",
+      "paragraphs": [
+        "Além de apresentar o destino, a plataforma poderá fornecer indicadores que auxiliam os gestores públicos a compreender o comportamento dos visitantes no ambiente digital.",
+        "A solução contempla dashboard e relatórios periódicos de desempenho digital."
+      ],
+      "items": [
+        {
+          "label": "Visitantes da plataforma.",
+          "icon": "Users"
+        },
+        {
+          "label": "Origem dos acessos, quando disponível.",
+          "icon": "Globe2"
+        },
+        {
+          "label": "Atrativos mais visualizados.",
+          "icon": "Eye"
+        },
+        {
+          "label": "Categorias mais procuradas.",
+          "icon": "Layers"
+        },
+        {
+          "label": "Interesse por gastronomia e hospedagem.",
+          "icon": "Utensils"
+        },
+        {
+          "label": "Interações com mapas.",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Cliques em contatos.",
+          "icon": "Phone"
+        },
+        {
+          "label": "Dispositivos utilizados.",
+          "icon": "Smartphone"
+        },
+        {
+          "label": "Evolução dos acessos.",
+          "icon": "TrendingUp"
+        }
+      ],
+      "groups": [],
+      "note": "Dashboard previsto; todos os números e gráficos são demonstrativos. Acessos digitais não equivalem a visitas presenciais. Cliques não comprovam vendas, receita ou visitação física."
+    },
+    {
+      "number": 20,
+      "key": "sustainability",
+      "theme": "dark",
+      "eyebrow": "DESENVOLVIMENTO SUSTENTÁVEL",
+      "title": "Tecnologia alinhada ao desenvolvimento sustentável.",
+      "paragraphs": [
+        "Acreditamos que a inovação pode contribuir para o desenvolvimento econômico, cultural e social dos territórios.",
+        "Nossa solução possui alinhamento conceitual com os Objetivos de Desenvolvimento Sustentável da Agenda 2030."
+      ],
+      "items": [
+        {
+          "label": "ODS 8",
+          "detail": "Trabalho decente e crescimento econômico. Promoção do turismo sustentável, valorização dos produtos locais e fortalecimento de empreendedores.",
+          "href": "https://sdgs.un.org/goals/goal8"
+        },
+        {
+          "label": "ODS 11",
+          "detail": "Cidades e comunidades sustentáveis. Valorização do patrimônio histórico, cultural e natural dos municípios.",
+          "href": "https://sdgs.un.org/goals/goal11"
+        },
+        {
+          "label": "ODS 17",
+          "detail": "Parcerias e meios de implementação. Integração entre poder público, iniciativa privada, instituições e comunidade.",
+          "href": "https://sdgs.un.org/goals/goal17"
+        }
+      ],
+      "groups": [],
+      "note": "Alinhamento conceitual, sem certificação ou reconhecimento oficial. O conteúdo desta publicação não foi aprovado pelas Nações Unidas e não reflete as opiniões das Nações Unidas, seus funcionários ou Estados-Membros."
+    },
+    {
+      "number": 21,
+      "key": "case",
+      "theme": "light",
+      "eyebrow": "CASE: VISITE REBOUÇAS",
+      "title": "Da estratégia à experiência.",
+      "paragraphs": [
+        "Visite Rebouças — Paraná, Brasil.",
+        "O Visite Rebouças é uma iniciativa privada idealizada pela MOT Group para fomentar o turismo, valorizar a cultura e contribuir com o desenvolvimento econômico local.",
+        "O projeto demonstra nossa abordagem de desenvolvimento de plataformas personalizadas, considerando a identidade territorial e a experiência do visitante."
+      ],
+      "items": [
+        {
+          "label": "Identidade visual própria.",
+          "icon": "Palette"
+        },
+        {
+          "label": "Contextualização cultural.",
+          "icon": "BookOpen"
+        },
+        {
+          "label": "Turismo rural.",
+          "icon": "Tractor"
+        },
+        {
+          "label": "Valorização das benzedeiras.",
+          "icon": "HeartHandshake"
+        },
+        {
+          "label": "Gastronomia e hospedagens.",
+          "icon": "Utensils"
+        },
+        {
+          "label": "Sistema de atributos turísticos.",
+          "icon": "Info"
+        },
+        {
+          "label": "Categorias personalizadas.",
+          "icon": "Layers"
+        },
+        {
+          "label": "Experiência digital responsiva.",
+          "icon": "Smartphone"
+        }
+      ],
+      "groups": [],
+      "note": "Case em estágio de MVP. Não indica contratação ou parceria formal com a Prefeitura de Rebouças. Sem resultados ou indicadores atribuídos ao município."
+    },
+    {
+      "number": 22,
+      "key": "closing",
+      "theme": "blue",
+      "eyebrow": "ESCOPO E ENCERRAMENTO",
+      "title": "Sua cidade tem uma identidade única. Sua presença turística digital também deve ter.",
+      "paragraphs": [
+        "A tecnologia será disponibilizada por meio de licenciamento da MOT Group, conforme condições contratuais. A tradução para outros idiomas poderá ser contratada opcionalmente.",
+        "O investimento será definido mediante diagnóstico, considerando as características, dimensão territorial, quantidade de atrativos e necessidades do município."
+      ],
+      "items": [
+        {
+          "label": "Diagnóstico inicial.",
+          "icon": "Search"
+        },
+        {
+          "label": "Estratégia e planejamento digital.",
+          "icon": "Compass"
+        },
+        {
+          "label": "Identidade visual personalizada.",
+          "icon": "Palette"
+        },
+        {
+          "label": "Desenvolvimento da plataforma.",
+          "icon": "Code2"
+        },
+        {
+          "label": "Mapeamento de atrativos.",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Organização e publicação de conteúdos.",
+          "icon": "BookOpen"
+        },
+        {
+          "label": "Produção audiovisual publicitária.",
+          "icon": "Camera"
+        },
+        {
+          "label": "Mapas e roteiros turísticos.",
+          "icon": "Route"
+        },
+        {
+          "label": "Sistema administrativo de conteúdo.",
+          "icon": "Settings"
+        },
+        {
+          "label": "Dashboard e relatórios.",
+          "icon": "ChartNoAxesCombined"
+        },
+        {
+          "label": "Materiais de comunicação para lançamento.",
+          "icon": "Megaphone"
+        },
+        {
+          "label": "Manutenção técnica por 24 meses.",
+          "icon": "ShieldCheck"
+        },
+        {
+          "label": "Gestão de conteúdo por 24 meses.",
+          "icon": "CalendarDays"
+        }
+      ],
+      "groups": [],
+      "callout": "Vamos construir uma nova experiência turística para o seu município?"
+    }
+  ]
+}

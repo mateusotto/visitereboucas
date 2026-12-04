@@ -1,0 +1,180 @@
+.places-explorer {
+  background-color: #f5f2e9;
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  max-width: 1140px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  margin: auto;
+  width: 95vw;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .places-explorer {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 601px) {
+  .places-explorer {
+    padding: 32px;
+  }
+}
+
+.explorer-header {
+  position: sticky;
+  top: 0;
+  background-color: #f5f2e9;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  margin-bottom: 24px;
+}
+
+.explorer-eyebrow {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: #203d2d;
+  margin: 0;
+}
+
+.explorer-close-button {
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #203d2d;
+}
+
+.explorer-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1000px) {
+  .explorer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .explorer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.explorer-article {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.explorer-photo-button {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.explorer-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.explorer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.explorer-category {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: #203d2d;
+  margin: 0;
+}
+
+.explorer-name {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.6;
+  color: #203d2d;
+  margin: 0;
+}
+
+.explorer-description {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #203d2d;
+  margin: 0;
+}
+
+.explorer-detail-button {
+  background-color: #203d2d;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  font-family: var(--sans);
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.explorer-empty-state {
+  text-align: center;
+  color: #203d2d;
+  font-family: var(--sans);
+  padding: 24px;
+}
+
+/* Focus styles */
+.explorer-photo-button:focus-visible,
+.explorer-detail-button:focus-visible {
+  outline: 2px solid #203d2d;
+  outline-offset: 2px;
+}
+
+/* Backdrop */
+.places-explorer::backdrop {
+  background-color: rgba(10, 24, 16, 0.65);
+}
+.places-explorer { color: var(--forest); }
+.places-explorer .explorer-header { gap: 20px; align-items: flex-start; }
+.places-explorer .explorer-header > div { min-width: 0; }
+.places-explorer .explorer-header h2 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; margin-top: 6px; overflow-wrap: anywhere; }
+.places-explorer .explorer-eyebrow { font-size: 10px; letter-spacing: .15em; }
+.places-explorer .explorer-close-button { flex: 0 0 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+.places-explorer .explorer-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.places-explorer .explorer-article { min-width: 0; }
+.places-explorer .explorer-name { line-height: 1.2; letter-spacing: -.02em; }
+.places-explorer .explorer-category { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.places-explorer .explorer-content { flex: 1; }
+.places-explorer .explorer-detail-button { margin-top: auto; padding: 12px 16px; align-self: flex-start; }
+.places-explorer .explorer-access { display:flex; align-items:center; gap:6px; color:#236d9a; font-size:11px; margin:0 0 8px; }
+.places-explorer .explorer-access svg { flex-shrink:0; }
+.places-explorer .food-attributes { align-self: flex-start; margin: 4px 0; }
+.places-explorer .food-attribute-legend { margin-top: 28px; }
+#pesque-pagues { scroll-margin-top: 110px; }
+.section-explore-action { margin-top: 32px; }
+@media(max-width:1000px) {
+  .places-explorer .explorer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .places-explorer { width: calc(100vw - 24px); max-height: 92dvh; }
+  .places-explorer .explorer-grid { grid-template-columns: minmax(0,1fr); }
+  .places-explorer .explorer-header h2 { font-size: 28px; }
+  .places-explorer .explorer-header { padding-top: 0; }
+}

@@ -1,0 +1,114 @@
+.food-attributes {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+  flex-shrink: 0;
+}
+.food-attributes button {
+  width: 32px;
+  height: 32px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: currentColor;
+  font-size: 0;
+}
+.food-attributes button:hover,
+.food-attributes button:focus-visible {
+  border-color: currentColor;
+}
+.food-attributes button:focus-visible {
+  outline: 2px solid #203d2d;
+  outline-offset: 2px;
+}
+.food-attributes button[aria-expanded="true"] {
+  background: rgba(32, 61, 45, 0.1);
+}
+.food-attributes button.food {
+  color: #396e3c;
+  background-color: rgba(57, 110, 60, 0.1);
+}
+.food-attributes button.access {
+  color: #236d9a;
+  background-color: rgba(35, 109, 154, 0.1);
+}
+.food-attributes button.local {
+  color: #9d5b2b;
+  background-color: rgba(157, 91, 43, 0.1);
+}
+.food-attributes button svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.food-attribute-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 40px));
+  background: #203d2d;
+  color: #f5f2e9;
+  padding: 10px 12px;
+  border: 1px solid rgba(245, 242, 233, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+  line-height: 1.5;
+  z-index: 20;
+  white-space: normal;
+  pointer-events: auto;
+}
+.food-attribute-tooltip small {
+  display: block;
+  font-size: 10px;
+  color: inherit;
+  opacity: 0.7;
+}
+.food-attribute-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 14px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #576152;
+}
+.food-attribute-legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.food-attribute-legend .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.food-attribute-legend .food-dot {
+  background-color: #396e3c;
+}
+.food-attribute-legend .access-dot {
+  background-color: #236d9a;
+}
+.food-attribute-legend .local-dot {
+  background-color: #9d5b2b;
+}
+
+.food-attribute-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 100%;
+  height: 10px;
+}
+.food-attribute-legend small {
+  font-size: 11px;
+  flex-basis: 100%;
+}

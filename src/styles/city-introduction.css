@@ -1,0 +1,352 @@
+/* Conheça Rebouças — seção do tamanho da tela, com linha do tempo animada. */
+.city-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(96px, 12vh, 128px) 0 clamp(40px, 6vh, 64px);
+  background: #080a09;
+  color: var(--paper);
+}
+/* Slideshow de fotos históricas: troca com fade e zoom lento. */
+.city-intro-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.city-intro-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% 50%;
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0;
+  z-index: 0;
+}
+/* A nova foto surge por cima da anterior, que continua opaca embaixo.
+   O zoom segue sem reiniciar quando a foto passa de ativa para anterior. */
+.city-intro-background.is-previous {
+  opacity: 1;
+  z-index: 1;
+  animation: city-kenburns 10s linear both;
+}
+.city-intro-background.is-active {
+  opacity: 1;
+  z-index: 2;
+  transition: opacity 2s cubic-bezier(0.45, 0, 0.55, 1);
+  animation: city-kenburns 10s linear both;
+}
+@keyframes city-kenburns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.city-intro-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 10, 9, 0.96) 0%,
+      rgba(8, 10, 9, 0.9) 34%,
+      rgba(8, 10, 9, 0.66) 52%,
+      rgba(8, 10, 9, 0.2) 72%,
+      rgba(8, 10, 9, 0.04) 100%
+    ),
+    linear-gradient(180deg, rgba(8, 10, 9, 0.1) 0%, rgba(8, 10, 9, 0.55) 100%);
+}
+.city-intro-layout {
+  position: relative;
+  z-index: 2;
+}
+.city-intro-text {
+  max-width: 560px;
+}
+.city-intro-text .eyebrow {
+  color: var(--sage);
+}
+.city-intro-text h2 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 3.6vw, 54px);
+  line-height: 1.06;
+  margin: 16px 0 22px;
+  color: var(--paper);
+}
+.city-intro-text p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(245, 242, 233, 0.86);
+}
+.city-intro-text p + p {
+  margin-top: 14px;
+}
+
+/* Linha do tempo: cartões de vidro ligados por um trilho que se desenha. */
+.city-timeline {
+  --dot: 44px;
+  --gap: 14px;
+  position: relative;
+  max-width: 720px;
+  margin-top: 36px;
+}
+.city-timeline ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.city-timeline li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+/* Trilho de ferrovia: dois trilhos paralelos sobre dormentes. */
+.city-timeline {
+  --rail: rgba(225, 213, 184, 0.85);
+  --sleeper: rgba(225, 213, 184, 0.32);
+  --track: 16px;
+}
+.city-timeline-track {
+  position: absolute;
+  top: calc(var(--dot) / 2 - var(--track) / 2);
+  left: calc(var(--dot) / 2);
+  right: calc((100% - 2 * var(--gap)) / 3 - var(--dot) / 2);
+  height: var(--track);
+  background:
+    linear-gradient(var(--rail), var(--rail)) 0 4px / 100% 2px no-repeat,
+    linear-gradient(var(--rail), var(--rail)) 0 10px / 100% 2px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      var(--sleeper) 0 3px,
+      transparent 3px 13px
+    );
+  pointer-events: none;
+}
+.city-timeline-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border: 1px solid rgba(225, 213, 184, 0.5);
+  border-radius: 50%;
+  background: rgba(20, 24, 21, 0.85);
+  color: #e1d5b8;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.city-timeline-card {
+  flex: 1;
+  padding-right: 12px;
+}
+.city-timeline time {
+  display: block;
+  font: 400 34px/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.city-timeline-card span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(245, 242, 233, 0.82);
+}
+
+.city-intro-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 32px;
+}
+.city-intro-footer .text-link {
+  color: var(--paper);
+  border-bottom: 1px solid var(--paper);
+  font-size: 16px;
+}
+.city-intro-footer .text-link:hover {
+  opacity: 0.85;
+}
+.city-intro-footer .text-link:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 5px;
+}
+.city-intro-slide-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.city-intro-credit {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(245, 242, 233, 0.7);
+}
+.city-intro-dots {
+  display: flex;
+  gap: 2px;
+}
+.city-intro-dots button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+}
+.city-intro-dots span {
+  display: block;
+  width: 16px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(245, 242, 233, 0.35);
+  transition:
+    width 0.4s var(--ease),
+    background 0.3s;
+}
+.city-intro-dots button[aria-pressed="true"] span {
+  width: 28px;
+  background: var(--paper);
+}
+.city-intro-dots button:hover span {
+  background: rgba(245, 242, 233, 0.75);
+}
+.city-intro-dots button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 0;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .city-intro-background,
+  .city-intro-background.is-active,
+  .city-intro-background.is-previous {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Telas baixas: compacta para continuar cabendo na altura da tela. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .city-intro-text h2 {
+    font-size: clamp(32px, 3.1vw, 44px);
+    margin: 12px 0 16px;
+  }
+  .city-intro-text p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .city-timeline {
+    margin-top: 26px;
+  }
+  .city-timeline time {
+    font-size: 28px;
+  }
+  .city-intro-footer {
+    margin-top: 22px;
+  }
+}
+
+/* Tablet e celular: foto no topo, texto e linha do tempo abaixo. */
+@media (max-width: 900px) {
+  .city-intro {
+    display: block;
+    min-height: 0;
+    padding: 380px 0 64px;
+  }
+  .city-intro-slides {
+    height: 500px;
+    inset: 0 0 auto;
+  }
+  .city-intro-background {
+    object-position: 85% 50%;
+  }
+  .city-intro-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 10, 9, 0.04) 0px,
+      rgba(8, 10, 9, 0.12) 220px,
+      rgba(8, 10, 9, 0.88) 380px,
+      #080a09 500px
+    );
+  }
+  .city-intro-text {
+    max-width: none;
+  }
+  .city-intro-text h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .city-timeline ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .city-timeline li {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .city-timeline-dot {
+    flex-shrink: 0;
+  }
+  .city-timeline li {
+    gap: 16px;
+    padding-bottom: 8px;
+  }
+  .city-timeline-card {
+    padding-top: 4px;
+  }
+  /* No celular, cada marco traz o seu trecho de trilho até o próximo. */
+  .city-timeline-track {
+    display: none;
+  }
+  .city-timeline li {
+    position: relative;
+  }
+  .city-timeline li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--dot) / 2);
+    left: calc(var(--dot) / 2 - var(--track) / 2);
+    width: var(--track);
+    height: calc(100% + var(--gap));
+    background:
+      linear-gradient(var(--rail), var(--rail)) 4px 0 / 2px 100% no-repeat,
+      linear-gradient(var(--rail), var(--rail)) 10px 0 / 2px 100% no-repeat,
+      repeating-linear-gradient(
+        180deg,
+        var(--sleeper) 0 3px,
+        transparent 3px 13px
+      );
+  }
+  .city-timeline time {
+    font-size: 30px;
+  }
+  .city-intro-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 390px) {
+  .city-intro-text h2 {
+    font-size: 32px;
+  }
+}

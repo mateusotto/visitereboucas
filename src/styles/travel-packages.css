@@ -1,0 +1,143 @@
+.travel-packages {
+  padding: 88px 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.packages-heading {
+  margin-bottom: 32px;
+}
+
+.packages-heading h2 {
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.1;
+  margin: 18px 0 0;
+}
+
+.packages-heading p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 16px 0 0;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.package-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.package-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.package-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.package-body {
+  padding: 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.package-body h3 {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.package-body p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 14px 0 24px;
+}
+
+.package-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.package-duration {
+  display: inline-flex;
+  font-size: 12px;
+  gap: 6px;
+  align-items: center;
+}
+
+.package-rate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.package-rate strong {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--forest);
+}
+.package-demo {
+  font-size: 12px;
+  color: #5c665a;
+  margin-top: 14px;
+}
+
+.package-footer small {
+  font-size: 12px;
+  margin: 0;
+  color: #5c665a;
+}
+
+.packages-note {
+  font-size: 12px;
+  margin: 20px 0 0;
+  color: #5c665a;
+}
+
+@media (max-width: 1023px) {
+  .package-grid {
+    gap: 16px;
+  }
+
+  .package-body h3 {
+    font-size: 24px;
+  }
+
+  .package-body {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .package-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .package-body h3 {
+    font-size: 26px;
+  }
+  .travel-packages {
+    padding: 64px 0;
+  }
+}
+

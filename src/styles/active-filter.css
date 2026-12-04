@@ -1,0 +1,105 @@
+/* Filtro aplicado: barra de sistema discreta com badge da categoria. */
+.active-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  min-height: 52px;
+  margin-bottom: 24px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+}
+.active-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.active-filter-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.active-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 4px 0 10px;
+  border-radius: 6px;
+  background: var(--forest);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  animation: active-filter-in 0.3s var(--ease) both;
+}
+.active-filter-badge > svg {
+  color: var(--sage);
+}
+.active-filter-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(245, 242, 233, 0.14);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.active-filter-remove:hover {
+  background: rgba(245, 242, 233, 0.3);
+}
+.active-filter-remove:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+.active-filter-count {
+  font-variant-numeric: tabular-nums;
+}
+.active-filter-clear {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.active-filter-clear:hover {
+  color: var(--clay-ink);
+}
+@keyframes active-filter-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  .active-filter-count {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .active-filter-badge {
+    animation: none;
+  }
+}

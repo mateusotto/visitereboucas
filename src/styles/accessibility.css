@@ -1,0 +1,90 @@
+/* Component-scoped Sienna theme. Preferences do not affect the widget itself. */
+.asw-container { --asw-primary: var(--accessibility-color) !important; font-family: var(--accessibility-font) !important; }
+.asw-container .asw-menu-btn {
+  /* Temporarily hide only the launcher; keep the integration/preferences active. */
+  display: none !important;
+  position: fixed !important; left: var(--accessibility-offset) !important;
+  bottom: max(var(--accessibility-bottom, 24px), env(safe-area-inset-bottom)) !important;
+  width: var(--accessibility-size) !important; height: var(--accessibility-size) !important;
+  min-width: var(--accessibility-size) !important; padding: 10px !important;
+  border: 1px solid #ffffff66 !important; border-radius: 50% !important;
+  background: var(--accessibility-color) !important; color: white !important;
+  box-shadow: 0 3px 14px #0003 !important; z-index: 900 !important;
+}
+.asw-container .asw-menu-btn svg { width: 30px !important; height: 30px !important; fill: white !important; }
+.asw-container :is(button,[role="button"],a,select):focus-visible {
+  outline: 3px solid #fff !important; outline-offset: 3px !important; box-shadow: 0 0 0 6px #203d2d !important;
+}
+.asw-container .asw-menu {
+  --asw-primary: var(--accessibility-color) !important;
+  position: fixed !important; top: 12px !important; left: 12px !important;
+  width: min(420px, calc(100vw - 24px)) !important;
+  height: calc(100dvh - 24px) !important; max-height: calc(100dvh - 24px) !important;
+  border-radius: 12px !important; overflow: auto !important;
+  background: #f7f7f1 !important; color: #1b291e !important;
+  font-family: var(--accessibility-font) !important;
+  z-index: 100002 !important; animation: accessibility-panel-in .18s ease-out;
+}
+.asw-container .asw-overlay { z-index: 100001 !important; background: #10211999 !important; }
+.asw-container .asw-menu-header { background: var(--accessibility-color) !important; color: white !important; position: sticky !important; top: 0 !important; z-index: 2 !important; padding: 16px !important; }
+.asw-container .asw-menu-title { color: white !important; font: 600 18px/1.4 var(--accessibility-font) !important; }
+.asw-container .asw-menu-header :is(.asw-menu-reset,.asw-menu-close) { display: grid !important; place-items: center !important; width: 44px !important; height: 44px !important; padding: 10px !important; }
+.asw-container .asw-menu-content { padding: 16px !important; }
+.asw-container .asw-card { border: 0 !important; padding: 0 !important; margin: 0 0 24px !important; background: transparent !important; }
+.asw-container .asw-items { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; }
+.asw-container .asw-btn {
+  width: 100% !important; min-width: 0 !important; min-height: 88px !important;
+  background: white !important; color: #203d2d !important; border: 1px solid #71836b !important;
+  border-radius: 8px !important; padding: 12px 8px !important;
+  font: 500 14px/1.5 var(--accessibility-font) !important; letter-spacing: normal !important;
+}
+.asw-container .asw-btn.asw-selected { background: var(--accessibility-color) !important; color: white !important; border-color: var(--accessibility-color) !important; }
+.asw-container .asw-btn.asw-selected svg { fill: white !important; }
+.asw-container .asw-card-title { margin: 0 0 12px !important; color: #203d2d !important; font: 600 16px/1.5 var(--accessibility-font) !important; }
+.asw-container .asw-adjust-font { display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; gap: 12px !important; padding: 12px !important; margin-bottom: 12px !important; background: white !important; border: 1px solid #71836b !important; }
+.asw-container .asw-adjust-font .asw-label { font: 500 14px/1.5 var(--accessibility-font) !important; color: #203d2d !important; }
+.asw-container :is(.asw-plus,.asw-minus) { width: 44px !important; height: 44px !important; background: var(--accessibility-color) !important; color: white !important; }
+.asw-container .asw-amount { font: 600 16px/1.5 var(--accessibility-font) !important; color: #203d2d !important; }
+.asw-container .asw-menu-reset-footer-btn { min-height: 44px !important; font: 600 14px/1.5 var(--accessibility-font) !important; background: var(--accessibility-color) !important; color: white !important; }
+.asw-container .asw-menu-content h3 { margin: 12px 0 !important; font: 600 16px/1.5 var(--accessibility-font) !important; }
+.accessibility-alignment { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.accessibility-alignment button { min-height: 44px; padding: 8px; border: 1px solid #71836b; border-radius: 6px; color: #203d2d; background: white; font: 500 14px/1.5 var(--accessibility-font); }
+.accessibility-alignment button[aria-pressed="true"] { background: var(--accessibility-color); color: white; }
+.accessibility-credits { padding: 0 16px 20px !important; font: 400 12px/1.6 var(--accessibility-font) !important; color: #40523b !important; }
+#root[data-accessibility-alignment="left"] :is(p,h1,h2,h3,h4,h5,h6,li) { text-align: left !important; }
+#root[data-accessibility-alignment="center"] :is(p,h1,h2,h3,h4,h5,h6,li) { text-align: center !important; }
+#root[data-accessibility-alignment="right"] :is(p,h1,h2,h3,h4,h5,h6,li) { text-align: right !important; }
+html[data-accessibility-reduced-motion="true"] *, html[data-accessibility-reduced-motion="true"] *::before, html[data-accessibility-reduced-motion="true"] *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+.accessibility-touch-guide { display: none; position: fixed; top: 48%; left: 0; width: 100%; height: 44px; border-block: 2px solid #354b32; box-shadow: 0 -100vh 0 100vh #0006, 0 100vh 0 100vh #0006; pointer-events: none; z-index: 800; }
+html[data-accessibility-reading-guide="true"] .accessibility-touch-guide { display: block; }
+.asw-container #visite-accessibility-panel :is(.asw-translate,.asw-icon) { color: inherit !important; }
+.asw-container #visite-accessibility-panel .asw-menu-header :is(.asw-menu-reset,.asw-menu-close) { background: transparent !important; color: white !important; }
+.asw-container #visite-accessibility-panel :is(svg,path) { fill: currentColor !important; }
+.asw-container #visite-accessibility-panel .asw-menu-header :is(svg,path) { color: white !important; fill: white !important; }
+.asw-container #visite-accessibility-panel .asw-btn { height: auto !important; min-height: 100px !important; aspect-ratio: auto !important; }
+.asw-container #visite-accessibility-panel .asw-menu-reset-footer-btn { color: white !important; }
+.asw-container #visite-accessibility-panel .accessibility-alignment button[aria-pressed="true"] { color: white !important; }
+.asw-container #visite-accessibility-panel .accessibility-guide-hint { color: #40523b !important; font: 400 12px/1.6 var(--accessibility-font) !important; margin-top: 16px !important; }
+@media(pointer:coarse) { .asw-container .asw-btn[data-key="big-cursor"] { display: none !important; } }
+.asw-rg-container { pointer-events: none; }
+.asw-rg-container .asw-rg { z-index: 800 !important; }
+:where(a,button,input,select,textarea,[tabindex]):focus-visible { outline: 3px solid #658653; outline-offset: 4px; }
+.city-map-text-alternative { margin-top: 16px; padding: 14px 18px; border: 1px solid currentColor; border-radius: 8px; color: #203d2d; font: 400 14px/1.8 var(--sans); }
+.city-map-text-alternative summary { cursor: pointer; min-height: 44px; display: list-item; align-content: center; font-weight: 600; }
+.city-map-text-alternative ul { padding-left: 20px; }
+/* Only enlarged text changes the fixed-height compositions into flowing content. */
+html[data-accessibility-large-text="true"] .hero { height: auto !important; min-height: 100dvh !important; max-height: none !important; }
+html[data-accessibility-large-text="true"] .hero-content { padding-top: 170px; padding-bottom: 160px; }
+html[data-accessibility-large-text="true"] .hero-line { overflow: visible; white-space: normal; }
+html[data-accessibility-large-text="true"] :is(h1,h2,h3,p,.btn) { overflow-wrap: anywhere; }
+html[data-accessibility-large-text="true"] .btn { height: auto; min-height: 44px; white-space: normal; }
+html[data-accessibility-large-text="true"] .desktop-nav { display: none; }
+html[data-accessibility-large-text="true"] .menu-toggle { display: grid; }
+html[data-accessibility-large-text="true"] .header-cta { display: none; }
+html[data-accessibility-large-text="true"] :is(.presentation-page,.sale-root .sale-page) { aspect-ratio: auto; height: auto; min-height: 70vh; }
+html[data-accessibility-large-text="true"] .ps-frame { position: relative; inset: auto; min-height: 70vh; }
+html[data-accessibility-large-text="true"] .ps-page-meta { position: relative; inset: auto; margin-top: 24px; }
+@keyframes accessibility-panel-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media(max-width:600px) { .asw-container .asw-menu-btn { left: var(--accessibility-mobile-offset) !important; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media print { .asw-container,.asw-rg-container,.accessibility-touch-guide { display: none !important; } }

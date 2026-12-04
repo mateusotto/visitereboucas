@@ -1,0 +1,6 @@
+.carousel-navigation { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 18px; color: var(--forest); }
+.carousel-navigation button { flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; display: grid; place-content: center; transition: opacity .2s; }
+.carousel-navigation button:disabled { opacity: .3; cursor: default; }
+.carousel-navigation button:not(:disabled):hover { background: var(--forest); color: var(--paper); }
+.carousel-navigation button:focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
+@media(prefers-reduced-motion:reduce) { .carousel-navigation button { transition: none; } }
