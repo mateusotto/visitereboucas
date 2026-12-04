@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /visitereboucas/presentation
+
+Sitemap: https://mateusotto.github.io/visitereboucas/sitemap.xml
