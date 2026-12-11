@@ -1,0 +1,6 @@
+.quick-places .quick-places-title { display: flex; align-items: center; gap: 9px; line-height: 1.5; }
+.quick-places-title > svg { flex-shrink: 0; color: #bd5a32; fill: #bd5a3222; }
+.benze-section .benze-heading { flex-direction: column; align-items: flex-start; gap: 22px; }
+.benze-section .benze-nav { margin-bottom: 4px; }
+
+.discovery-search .filter:not(:disabled):hover { color: var(--forest); background-color: #203d2d08; border-color: #203d2d66; }

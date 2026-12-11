@@ -205,3 +205,25 @@
  .sale-root .sale-devices .sale-screen{height:340px}
  .sale-root .sale-difference-showcase .sale-screen{height:340px}
 }
+
+/* Cover personalization controls live outside the exported deck. */
+.sale-root .sale-personalization{max-width:1440px;margin:0 auto 20px;padding:20px 24px;background:var(--dark);color:var(--white);border-radius:8px}
+.sale-root .sale-personalization label{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
+.sale-root .sale-personalization-controls{display:flex;gap:10px;max-width:620px}
+.sale-root .sale-personalization input{flex:1;min-width:0;width:100%;padding:12px 14px;border:1px solid #ffffff50;border-radius:5px;background:#fff;color:#1e1e1e;font:inherit;font-size:16px}
+.sale-root .sale-personalization button{padding:12px 22px;border:0;border-radius:5px;background:var(--lime);color:var(--dark);font-size:14px;font-weight:600;cursor:pointer}
+.sale-root .sale-personalization p{margin-top:10px;font-size:12px;line-height:1.5}
+.sale-root .sale-personalization input:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.sale-root .sale-cover-copy{max-width:94%}
+.sale-root .sale-cover-title-line{display:block;overflow-wrap:anywhere}
+@media print, screen and (min-width:1024px){
+ .sale-root .sale-page.sale-cover .sale-heading .sale-title{font-size:5cqw;font-weight:500;line-height:1.1;text-wrap:initial;max-width:100%}
+ .sale-root .sale-cover .sale-paragraphs{max-width:65%}
+}
+@media screen and (max-width:1023px){
+ .sale-root .sale-page.sale-cover .sale-heading .sale-title{font-size:clamp(36px,5.2vw,52px);font-weight:500;line-height:1.12;text-wrap:initial}
+ .sale-root .sale-cover-copy{max-width:100%}
+ .sale-root .sale-personalization{padding:18px 16px}
+}
+@media screen{.sale-root.sale-stage-mode .sale-personalization{display:none}}
+@media print{.sale-root .sale-personalization{display:none!important}}

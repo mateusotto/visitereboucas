@@ -1,3 +1,4 @@
+import "../styles/brand-logo.css";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
@@ -71,7 +72,12 @@ export default function Header() {
           aria-label="Visite Rebouças., início"
           onClick={() => setOpen(false)}
         >
-          <span>visite</span>{" "}rebouças<span className="brand-dot">.</span>
+          <img
+            src={scrolled || open ? "/images/visite-reboucas-logo-dark.svg" : "/images/visite-reboucas-logo.svg"}
+            alt=""
+            width={885}
+            height={236}
+          />
         </a>
         <nav className="desktop-nav" aria-label="Navegação principal">
           {links.map(([label, url]) => (

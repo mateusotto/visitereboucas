@@ -1,0 +1,5 @@
+.header .wordmark { display: block; width: 140px; flex-shrink: 0; line-height: 0; }
+.header .wordmark > img { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .header .wordmark { width: 124px; }
+}

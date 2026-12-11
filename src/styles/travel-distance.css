@@ -1,0 +1,22 @@
+.travel-distance { border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-bottom: 24px; }
+.travel-origin-control { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.travel-origin-control label { font-size: 12px; color: var(--muted); }
+.travel-origin-control select { min-width: 0; min-height: 44px; max-width: 100%; padding: 10px 34px 10px 12px; border: 1px solid var(--line); border-radius: 8px; background-color: var(--paper); color: var(--forest); font: 600 14px var(--sans); cursor: pointer; }
+.travel-origin-control select:focus-visible { outline: 3px solid var(--clay-ink); outline-offset: 3px; }
+.travel-distance .distance { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin: 0; padding: 0; border: 0; }
+.travel-distance .distance strong { display: flex; align-items: baseline; gap: 8px; font-size: clamp(64px, 6vw, 88px); line-height: 1; white-space: nowrap; min-width: 3.5ch; }
+.travel-distance .distance .travel-distance-number { font: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; min-width: 0; margin-left: 0; }
+.travel-distance .distance strong > span:last-child { font: 500 19px var(--sans); margin-left: 0; }
+.travel-distance-description { font-size: 15px; }
+.travel-distance-description small { display: block; margin-top: 6px; max-width: 22ch; font-size: 11px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 600px) { .travel-distance { padding: 18px; } .travel-origin-control { gap: 10px; } .travel-origin-control select { flex: 1; } }
+
+/* Desktop: origin selector sits directly above the destination description. */
+@media (min-width: 1024px) {
+  .travel-distance { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 22px; row-gap: 10px; align-items: center; }
+  .travel-distance .travel-origin-control { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 7px; margin: 0; }
+  .travel-distance .travel-origin-control select { width: min(100%, 240px); }
+  .travel-distance .distance { display: contents; }
+  .travel-distance .distance strong { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+  .travel-distance .travel-distance-description { grid-column: 2; grid-row: 2; align-self: start; text-align: left; }
+}

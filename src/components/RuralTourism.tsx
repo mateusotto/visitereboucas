@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, Photo } from "./Editorial";
+
+
 export default function RuralTourism({ onExplore }: { onExplore: () => void }) {
   return (
     <section id="turismo-rural" className="rural-section section">

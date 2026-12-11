@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
-import { Reveal } from "./Editorial";
+import { motion, type Variants } from "motion/react";
+import { useAccessibleReducedMotion } from "../accessibility/useAccessibleReducedMotion";
 import { ArrowUpRight, TrainFront, Flag, MapPin } from "lucide-react";
 import "../styles/city-introduction.css";
 
@@ -66,7 +66,9 @@ const track: Variants = {
 
 const CityIntroduction = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useAccessibleReducedMotion();
+  const introGroup: Variants = { hidden: {}, show: { transition: { staggerChildren: reduced ? 0 : .075 } } };
+  const introItem: Variants = { hidden: { opacity: 0, y: reduced ? 0 : 14 }, show: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : .42, ease } } };
   const [active, setActiveIndex] = useState(0);
   // A foto anterior fica opaca por baixo enquanto a nova surge por cima;
   // assim o fundo escuro nunca aparece no meio da troca.
@@ -134,26 +136,26 @@ const CityIntroduction = () => {
       </div>
       <div className="city-intro-shade" aria-hidden="true"></div>
       <div className="container city-intro-layout">
-        <Reveal className="city-intro-text" delay={0.1}>
-          <h2 id="city-intro-title">Entre trilhos, raízes e encontros.</h2>
-          <p>
+        <motion.div className="city-intro-text" variants={introGroup} initial={reduced ? false : "hidden"} whileInView="show" viewport={{ once: true, amount: .2 }}>
+          <motion.h2 variants={introItem} id="city-intro-title">Entre trilhos, raízes e encontros.</motion.h2>
+          <motion.p variants={introItem}>
             No Centro-Sul do Paraná, Rebouças cresceu ao redor da estação
             ferroviária. A chegada dos trilhos, no início do século XX,
             impulsionou seu desenvolvimento e deixou marcas que seguem presentes
             na identidade da cidade.
-          </p>
-          <p>
+          </motion.p>
+          <motion.p variants={introItem}>
             Integrante da região turística Terra dos Pinheirais, o município
             preserva suas raízes na agricultura familiar, nos sabores locais e
             na hospitalidade de sua gente. Aqui, a história se encontra com o
             ritmo tranquilo do interior.
-          </p>
-        </Reveal>
+          </motion.p>
+        </motion.div>
 
         <motion.div
           className="city-timeline"
           variants={container}
-          initial="hidden"
+          initial={reduced ? false : "hidden"}
           whileInView="show"
           viewport={{ once: true, amount: 0.4 }}
         >

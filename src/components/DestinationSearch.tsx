@@ -1,15 +1,14 @@
 import type { Destination } from "../data/destinations";
 import { categoryOptions as options } from "../data/categories";
 import QuickPlaces from "./QuickPlaces";
+import "../styles/discovery-coming-soon.css";
 
 interface Props {
-  category: string;
   onCategory: (s: string) => void;
   onSelectPlace: (destination: Destination) => void;
 }
 
 export default function DestinationSearch({
-  category,
   onCategory,
   onSelectPlace,
 }: Props) {
@@ -39,12 +38,13 @@ export default function DestinationSearch({
             <button
               key={label}
               type="button"
-              className={`filter ${category === label ? "active" : ""}`}
-              aria-pressed={category === label}
+              className={`filter${label === "Eventos e festividades" ? " filter-coming-soon" : ""}`}
+              disabled={label === "Eventos e festividades"}
               onClick={() => onCategory(label)}
             >
               <Icon size={28} strokeWidth={1.5} aria-hidden />
-              <span>{label}</span>
+              <span className="filter-label">{label}</span>
+              {label === "Eventos e festividades" && <span className="filter-coming-soon-badge">Em Breve</span>}
             </button>
           ))}
         </div>

@@ -23,10 +23,8 @@ const illustrativeAmenities = [
 
 export default function Accommodation({
   onSelect,
-  onExplore,
 }: {
   onSelect: (d: Destination) => void;
-  onExplore: () => void;
 }) {
   return (
     <section id="hospedagem" className="section accommodation-section">
@@ -105,7 +103,6 @@ export default function Accommodation({
               </Reveal>
             ))}
         </div>
-        <div className="section-explore-action"><button type="button" className="text-link" onClick={onExplore}>Explorar hospedagens <ArrowUpRight size={18} /></button></div>
       </div>
     </section>
   );

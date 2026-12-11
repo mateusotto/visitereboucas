@@ -1,3 +1,5 @@
+import "./styles/home-refine.css";
+import BotanicalFoliage from "./components/BotanicalFoliage";
 import { useState, useCallback, useEffect } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
@@ -27,7 +29,6 @@ import { useAccessibleReducedMotion } from "./accessibility/useAccessibleReduced
 const eventBannerEnabled = false;
 
 export default function App() {
-  const [category, setCategory] = useState("Todos");
   const [selected, setSelected] = useState<Destination | null>(null);
   const reduced = useAccessibleReducedMotion();
   const [pastHero, setPastHero] = useState(false);
@@ -56,7 +57,6 @@ export default function App() {
   const closeExplorer = useCallback(() => setExploring(null), []);
   const explore = (value: string) => setExploring(value);
   const chooseCategory = (value: string) => {
-    setCategory(value);
     const section = categorySections[value];
     if (section) return goTo(section);
     setMapFilter((previous) => ({ kind: categoryMapKinds[value] ?? null, revision: (previous?.revision ?? 0) + 1 }));
@@ -74,19 +74,22 @@ export default function App() {
       <main id="conteudo" tabIndex={-1}>
         <Hero />
         <DestinationSearch
-          category={category}
           onCategory={chooseCategory}
           onSelectPlace={setSelected}
         />
         <CityIntroduction />
-        <LeisureSection onSelect={setSelected} onExplore={() => explore("Natureza e lazer")} />
-        <RuralTourism onExplore={() => explore("Turismo rural")} />
-        <BenzedeirasCarousel />
+        <LeisureSection onSelect={setSelected} />
+        <div className="botanical-sections">
+          <BotanicalFoliage className="botanical-foliage-top" lean={-10} />
+          <BotanicalFoliage className="botanical-foliage-join" lean={14} />
+          <BotanicalFoliage className="botanical-foliage-bottom" lean={8} />
+          <RuralTourism onExplore={() => explore("Turismo rural")} />
+          <BenzedeirasCarousel />
+        </div>
         <Gastronomy onSelect={setSelected} />
-        <Accommodation onSelect={setSelected} onExplore={() => explore("Hospedagem")} />
+        <Accommodation onSelect={setSelected} />
         <CultureAndHistory
           onSelect={setSelected}
-          onExplore={() => explore("História e cultura")}
         />
         <NatalLuzSection />
         <VisitPlanning mapFilter={mapFilter} />

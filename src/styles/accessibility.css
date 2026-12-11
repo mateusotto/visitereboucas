@@ -1,8 +1,6 @@
 /* Component-scoped Sienna theme. Preferences do not affect the widget itself. */
 .asw-container { --asw-primary: var(--accessibility-color) !important; font-family: var(--accessibility-font) !important; }
 .asw-container .asw-menu-btn {
-  /* Temporarily hide only the launcher; keep the integration/preferences active. */
-  display: none !important;
   position: fixed !important; left: var(--accessibility-offset) !important;
   bottom: max(var(--accessibility-bottom, 24px), env(safe-area-inset-bottom)) !important;
   width: var(--accessibility-size) !important; height: var(--accessibility-size) !important;

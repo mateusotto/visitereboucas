@@ -1,0 +1,12 @@
+.rural-section { isolation: isolate; }
+.rural-section .rural-layout { position: relative; z-index: 1; }
+.rural-foliage { position: absolute; z-index: 0; display: block; height: auto; color: #d2d9b9; opacity: .13; pointer-events: none; user-select: none; }
+.rural-foliage-left-top { width: clamp(135px, 12vw, 190px); left: -46px; top: 50px; transform: rotate(21deg); }
+.rural-foliage-right { width: clamp(165px, 15vw, 230px); right: -54px; top: 35%; transform: rotate(-23deg) scaleX(-1); opacity: .11; }
+.rural-foliage-left-bottom { width: clamp(170px, 17vw, 250px); left: 3%; bottom: -175px; transform: rotate(46deg); opacity: .1; }
+@media (max-width: 767px) {
+  .rural-foliage { opacity: .1; }
+  .rural-foliage-left-top { width: 115px; left: -54px; top: 95px; transform: rotate(15deg); }
+  .rural-foliage-right { width: 150px; right: -65px; top: 43%; transform: rotate(-18deg) scaleX(-1); }
+  .rural-foliage-left-bottom { width: 175px; left: -40px; bottom: -90px; transform: rotate(35deg); }
+}

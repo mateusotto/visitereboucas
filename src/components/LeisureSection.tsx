@@ -3,18 +3,12 @@ import { useRef } from 'react';
 import CarouselNavigation from './CarouselNavigation';
 import DestinationCard from './DestinationCard';
 import { destinations } from '../data/destinations';
-import { ArrowUpRight } from 'lucide-react';
+import SectionPlacesExplorer from './SectionPlacesExplorer';
 import '../styles/place-explorer.css';
 
-export default function LeisureSection({ onSelect, onExplore }: { onSelect: (d: Destination) => void; onExplore: () => void }) {
+export default function LeisureSection({ onSelect }: { onSelect: (d: Destination) => void }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const leisureDestinations = [
-    'banhadao',
-    'senia',
-    'meira',
-    'parque-monge',
-    'praca-ferroviarios',
-  ];
+  const leisureDestinations = ['parque-monge', 'praca-ferroviarios', 'banhadao'];
 
   return (
     <section id="lazer" className="section directory-section leisure-section" aria-labelledby="leisure-title">
@@ -33,9 +27,7 @@ export default function LeisureSection({ onSelect, onExplore }: { onSelect: (d: 
             return <DestinationCard key={id} destination={place} onClick={() => onSelect(place)} />;
           })}
         </div>
-        <div className="section-explore-action">
-        <button type="button" className="text-link" onClick={onExplore}>Explorar natureza e lazer <ArrowUpRight size={18} aria-hidden="true" /></button>
-        </div>
+        <SectionPlacesExplorer id="leisure-more-places" excludeIds={leisureDestinations} category="Natureza e lazer" label="Explorar natureza e lazer" title="Mais lugares para aproveitar ao ar livre." onSelect={onSelect} />
       </div>
     </section>
   );

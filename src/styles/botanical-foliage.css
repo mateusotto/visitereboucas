@@ -1,0 +1,15 @@
+.botanical-foliage { position: absolute; z-index: 0; display: block; height: auto; color: #d2d9b9; opacity: .11; pointer-events: none; user-select: none; }
+.botanical-sections { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--forest); overflow: hidden; margin-top: -8px; border-top-left-radius: 50% 56px; border-top-right-radius: 50% 56px; }
+.botanical-sections > .rural-section { grid-area: 1 / 1; position: relative; z-index: 1; background: transparent; margin-top: 0; border-radius: 0; }
+.botanical-sections > .benze-section { grid-area: 2 / 1; position: relative; z-index: 1; background: transparent; }
+/* Every stem ends at SVG x=0, placed on the page edge. Only foliage tilts. */
+.botanical-foliage-top { grid-area: 1 / 1; width: clamp(180px, 19vw, 280px); left: 0; top: 130px; }
+.botanical-foliage-join { grid-area: 2 / 1; width: clamp(190px, 20vw, 290px); right: 0; top: 65px; transform: scaleX(-1); opacity: .1; }
+.botanical-foliage-bottom { grid-area: 2 / 1; width: clamp(190px, 20vw, 285px); left: 0; bottom: 70px; opacity: .1; }
+@media (min-width: 768px) and (max-width: 900px) { .botanical-foliage-join { top: 700px; } }
+@media (max-width: 767px) {
+ .botanical-foliage { opacity: .075; }
+ .botanical-foliage-top { width: 145px; top: 160px; }
+ .botanical-foliage-join { width: 150px; top: 575px; }
+ .botanical-foliage-bottom { width: 155px; bottom: 65px; }
+}

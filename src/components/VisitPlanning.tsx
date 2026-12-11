@@ -1,7 +1,10 @@
+import { useState } from "react";
+import TravelDistance from "./TravelDistance";
 import { MapPin, Download, ArrowUpRight } from "lucide-react";
 import { Reveal } from "./Editorial";
 import OpenCityMap from "./OpenCityMap";
 export default function VisitPlanning({ mapFilter }: { mapFilter: { kind: number | null; revision: number } | null }) {
+  const [origin, setOrigin] = useState("Curitiba");
   return (
     <section id="planeje" className="section planning-section">
       <div className="container planning-layout">
@@ -18,17 +21,10 @@ export default function VisitPlanning({ mapFilter }: { mapFilter: { kind: number
             </p>
           </div>
           <div className="planning-details">
-            <div className="distance">
-              <strong>
-                173<span>km</span>
-              </strong>
-              <div>
-                de Curitiba<small>No coração do Centro-Sul do Paraná.</small>
-              </div>
-            </div>
+            <TravelDistance onOriginChange={setOrigin} />
             <div className="planning-actions">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Rebou%C3%A7as+Paran%C3%A1"
+                href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${origin}, Paraná`)}&destination=Rebou%C3%A7as%2C+Paran%C3%A1&travelmode=driving`}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-forest"

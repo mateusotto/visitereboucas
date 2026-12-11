@@ -3603,3 +3603,13 @@ li {
   padding-block: 12px;
   margin-block: -12px;
 }
+
+/* Wordmark placement from the supplied reference. */
+.header .wordmark > span:first-child {
+  transform: translate(-24px, 9px);
+}
+@media (max-width: 767px) {
+  .header .wordmark > span:first-child {
+    transform: translate(-8px, 9px);
+  }
+}

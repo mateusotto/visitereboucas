@@ -1,10 +1,7 @@
-import { useState } from "react";
-import { useReducedMotion } from "motion/react";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { destinations, type Destination } from "../data/destinations";
 import { Reveal, Photo } from "./Editorial";
-import DestinationCard from "./DestinationCard";
-import { getExplorePlaces } from "../data/explorePlaces";
+import SectionPlacesExplorer from "./SectionPlacesExplorer";
 import FoodPlaceAttributes, {
   FoodAttributeLegend,
 } from "./FoodPlaceAttributes";
@@ -37,20 +34,12 @@ function FoodRow({ place, note, onSelect }: {
 export default function Gastronomy({ onSelect }: {
   onSelect: (d: Destination) => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
-  const reduced = useReducedMotion();
-  const togglePlaces = () => {
-    setExpanded((value) => !value);
-    if (!expanded) requestAnimationFrame(() => {
-      document.getElementById("gastronomy-more-places")?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
-    });
-  };
-  const morePlaces = getExplorePlaces("Gastronomia");
   const places = destinations.filter((d) => d.category === "Gastronomia");
   return (
     <section id="gastronomia" className="section gastronomy-section">
       <div className="container">
-        <div className="gastronomy-layout">
+        <SectionPlacesExplorer id="gastronomy-more-places" scrollOnOpen category="Gastronomia" label="Explorar lugares para comer" title="Encontre seu próximo sabor." onSelect={onSelect} renderExtras={(place) => <FoodPlaceAttributes placeId={place.id} />}>
+          {(exploreButton) => <div className="gastronomy-layout">
         <div className="food-composition">
           <Reveal className="food-main">
             <Photo name="pdf-03-00.webp" alt="Preparações e produtos da Padaria Lopes" />
@@ -74,24 +63,10 @@ export default function Gastronomy({ onSelect }: {
             ))}
           </div>
           <FoodAttributeLegend />
-          <div className="gastronomy-explore-action">
-            <button type="button" className="btn btn-outline" aria-expanded={expanded} aria-controls="gastronomy-more-places" onClick={togglePlaces}>
-              {expanded ? "Mostrar menos lugares" : "Explorar lugares para comer"}
-              <Plus size={18} aria-hidden="true" style={{ transform: expanded ? "rotate(45deg)" : undefined }} />
-            </button>
-          </div>
+          {exploreButton}
         </Reveal>
-        </div>
-        <div id="gastronomy-more-places" className="gastronomy-more-places" hidden={!expanded}>
-          {expanded && <>
-            <h3>Encontre seu próximo sabor.</h3>
-            <div className="destination-directory food-expanded-grid">
-              {morePlaces.map((place) => <DestinationCard key={place.id} destination={place} onClick={() => onSelect(place)}>
-                <FoodPlaceAttributes placeId={place.id} />
-              </DestinationCard>)}
-            </div>
-          </>}
-        </div>
+        </div>}
+        </SectionPlacesExplorer>
       </div>
     </section>
   );

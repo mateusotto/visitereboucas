@@ -1,26 +1,29 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useAccessibleReducedMotion } from "../accessibility/useAccessibleReducedMotion";
 import type { Destination } from "../data/destinations";
 import { Photo } from "./Editorial";
 export default function DestinationCard({
   destination: d,
   onClick,
   children,
+  animateEntrance = true,
 }: {
   destination: Destination;
   onClick: () => void;
   children?: ReactNode;
+  animateEntrance?: boolean;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useAccessibleReducedMotion();
   return (
     <motion.article
       className="destination-card"
-      layout={!reduced}
-      initial={reduced ? false : { opacity: 0, y: 18 }}
+      layout={!reduced && animateEntrance}
+      initial={reduced || !animateEntrance ? false : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: reduced || !animateEntrance ? 0 : 0.3 }}
     >
       <button
         className="card-media"

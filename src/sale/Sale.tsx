@@ -6,7 +6,25 @@ import "./sale.css";
 import "./redesign.css";
 import "./refinement.css";
 
+const municipalityStorageKey = "mot-sale-municipality";
+const defaultMunicipality = salePages[0].title.replace(/^Uma nova experiência turística para\s+/, "").replace(/\.$/, "");
+function normalizeMunicipality(value: string) {
+  return value.trim().replace(/\s+/g, " ").replace(/^prefeitura\s+(?:municipal\s+)?de\s+/i, "").trim();
+}
+function savedMunicipality() {
+  try { return normalizeMunicipality(localStorage.getItem(municipalityStorageKey) ?? "") || defaultMunicipality; }
+  catch { return defaultMunicipality; }
+}
+
 export default function Sale() {
+  const [municipality, setMunicipality] = useState(savedMunicipality);
+  const [municipalityDraft, setMunicipalityDraft] = useState(municipality);
+  const [municipalityFeedback, setMunicipalityFeedback] = useState("");
+  const personalizedPages = salePages.map((page) => page.key === "cover" ? {
+    ...page,
+    eyebrow: `Prefeitura de ${municipality}`,
+    title: `Uma nova experiência turística para ${municipality}.`,
+  } : page);
   const root = useRef<HTMLDivElement>(null);
   const currentRef = useRef(1);
   const [current, setCurrent] = useState(1);
@@ -83,8 +101,31 @@ export default function Sale() {
     finally { setExporting(false); }
   };
   return <div ref={root} className={`sale-root${stage ? " sale-stage-mode" : ""}`}>
+    <form className="sale-personalization" onSubmit={(event) => {
+      event.preventDefault();
+      const value = normalizeMunicipality(municipalityDraft).replace(/[.!?]+$/, "").trim();
+      if (!value || /^prefeitura(?: municipal)?(?: de)?$/i.test(value)) {
+        setMunicipalityFeedback("Digite o nome do município para continuar.");
+        return;
+      }
+      setMunicipality(value);
+      setMunicipalityDraft(value);
+      try {
+        localStorage.setItem(municipalityStorageKey, value);
+        setMunicipalityFeedback(`Capa atualizada para Prefeitura de ${value}.`);
+      } catch {
+        setMunicipalityFeedback(`Capa atualizada para Prefeitura de ${value}. A escolha vale enquanto esta página estiver aberta.`);
+      }
+    }}>
+      <label htmlFor="sale-municipality">Personalizar prefeitura</label>
+      <div className="sale-personalization-controls">
+        <input id="sale-municipality" type="text" value={municipalityDraft} onChange={(event) => setMunicipalityDraft(event.target.value)} placeholder="Ex.: Prefeitura de Guarapuava" maxLength={100} required aria-describedby="sale-municipality-feedback" />
+        <button type="submit">Aplicar</button>
+      </div>
+      <p id="sale-municipality-feedback" role="status" aria-live="polite">{municipalityFeedback || "Digite a cidade ou o nome da prefeitura para atualizar a capa."}</p>
+    </form>
     <main className="sale-deck" aria-label="MOT Group: soluções para o desenvolvimento turístico municipal">
-      {salePages.map((page) => <SalePages key={page.number} page={page} current={current === page.number} />)}
+      {personalizedPages.map((page) => <SalePages key={page.number} page={page} current={current === page.number} />)}
     </main>
     <nav className="sale-toolbar" aria-label="Controles da apresentação comercial">
       <span className="sale-toolbar-label">MOT / Turismo</span>

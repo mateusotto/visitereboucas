@@ -7,7 +7,7 @@ import { saleConfig, salePages, type SalePageData, type SaleItem, type SaleGroup
 const icons: Record<string, LucideIcon> = { Users, Utensils, BedDouble, Store, Compass, TrendingUp, Search, Layers, CalendarDays, MapPin, Palette, Code2, Camera, Settings, Landmark, Trees, Tractor, HeartHandshake, Route, Eye, Share2, Accessibility, Zap, Smartphone, ShieldCheck, Globe2, Leaf, House, ChefHat, MilkOff, WheatOff, Info, ParkingCircle, Dog, Baby, Wifi, Coffee, Snowflake, Waves, Phone, Network, ChartNoAxesCombined, Monitor, Music, Building2, BookOpen, Megaphone };
 export function SaleIcon({ name }: { name?: string }) { const Icon = icons[name ?? "MapPin"] ?? MapPin; return <Icon aria-hidden="true" strokeWidth={1.5} />; }
 function Paragraphs({ page }: { page: SalePageData }) { return <div className="sale-paragraphs">{page.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>; }
-function Heading({ page, showEyebrow = true }: { page: SalePageData; showEyebrow?: boolean }) { return <div className="sale-heading">{showEyebrow && <p className="sale-eyebrow">{page.eyebrow}</p>}{page.number === 1 ? <h1 id={`sale-title-${page.number}`} className="sale-title">{page.title}</h1> : <h2 id={`sale-title-${page.number}`} className="sale-title">{page.title}</h2>}</div>; }
+function Heading({ page, showEyebrow = true }: { page: SalePageData; showEyebrow?: boolean }) { return <div className="sale-heading">{showEyebrow && <p className="sale-eyebrow">{page.eyebrow}</p>}{page.number === 1 ? <h1 id={`sale-title-${page.number}`} className="sale-title"><span className="sale-cover-title-line">Uma nova experiência</span>{" "}<span className="sale-cover-title-line">{page.title.replace(/^Uma nova experiência\s+/, "")}</span></h1> : <h2 id={`sale-title-${page.number}`} className="sale-title">{page.title}</h2>}</div>; }
 function Items({ items, className = "" }: { items: SaleItem[]; className?: string }) { return <ul className={`sale-items ${className}`}>{items.map((item) => <li key={item.label}><SaleIcon name={item.icon} /><div><strong>{item.label}</strong>{item.detail && <p>{item.detail}</p>}</div></li>)}</ul>; }
 function Group({ group }: { group: SaleGroup }) { return <div className="sale-group"><h3>{group.title}</h3><ul>{group.items.map((text) => <li key={text}>{text}</li>)}</ul></div>; }
 function Groups({ page, className = "" }: { page: SalePageData; className?: string }) { return <div className={`sale-groups ${className}`}>{page.groups.map((group) => <Group key={group.title} group={group} />)}</div>; }
@@ -88,6 +88,6 @@ export default function SalePages({ page, current }: { page: SalePageData; curre
     <header className="sale-header"><img src={saleConfig.logo} alt="MOT Group"/><span>Soluções para<br/>Turismo Municipal</span></header>
     <div className="sale-content"><PageBody page={page}/></div>
     {page.note && <p className="sale-note">{page.note}</p>}
-    <footer className="sale-footer"><span>MOT GROUP · ESTRATÉGIA / VISUAL / TECNOLOGIA</span><span>{String(page.number).padStart(2,"0")} / {salePages.length}</span></footer>
+    <footer className="sale-footer"><span>{page.number === 1 ? "MOT GROUP · ESTRATÉGIA / VISUAL / TECNOLOGIA" : null}</span><span>{String(page.number).padStart(2,"0")} / {salePages.length}</span></footer>
   </section>;
 }

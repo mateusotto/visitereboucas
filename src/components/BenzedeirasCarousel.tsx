@@ -252,13 +252,12 @@ const BenzedeirasCarousel = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="benze-link"
-                      aria-label={`Como chegar — mapa ilustrativo de ${item.name}`}
+                      aria-label="Como chegar a Rebouças — abrir mapa"
                     >
                       <MapPin aria-hidden="true" size={16} />
                       Como chegar
                       <ArrowUpRight aria-hidden="true" size={16} />
                     </a>
-                    <small>Mapa ilustrativo</small>
                   </footer>
                 </div>
               </article>
@@ -266,10 +265,6 @@ const BenzedeirasCarousel = () => {
           ))}
         </ul>
 
-        <p className="benze-note">
-          Perfis fictícios e imagens geradas por IA. Os botões abrem o mapa
-          geral de Rebouças.
-        </p>
       </div>
     </section>
   );

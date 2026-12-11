@@ -1,0 +1,20 @@
+.culture-editorial .culture-editorial-heading { margin-bottom: 44px; }
+.culture-feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.culture-feature-photo { margin: 0; min-width: 0; }
+.culture-feature-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px 8px 24px 8px; }
+.culture-feature-photo figcaption { margin-top: 12px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.culture-feature-copy .eyebrow, .culture-story-card-copy .eyebrow { display: block; margin-bottom: 16px; }
+.culture-feature-copy h3 { font-size: clamp(28px, 3vw, 42px); line-height: 1.16; margin-bottom: 22px; max-width: 17ch; }
+.culture-feature-copy p, .culture-story-card-copy p { font-size: 15px; line-height: 1.85; color: #52604e; }
+.culture-feature-copy .text-link { margin-top: 26px; }
+.culture-support-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
+.culture-story-card { min-width: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 28px; }
+.culture-story-card > img { width: 100%; height: clamp(210px, 22vw, 300px); object-fit: cover; border-radius: 16px 4px 16px 4px; }
+.culture-story-card > .photo-cristo { object-position: center 32%; }
+.culture-story-card-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding-top: 24px; }
+.culture-story-card-copy h3 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.2; margin-bottom: 18px; max-width: 22ch; }
+.culture-story-card-copy p + p { margin-top: 12px; }
+.culture-story-card-copy .text-link { margin-top: auto; padding-top: 24px; }
+.culture-editorial .section-places-action { margin-top: 44px; }
+@media (max-width: 900px) { .culture-feature { grid-template-columns: 1fr; gap: 30px; } .culture-feature-copy h3 { max-width: 24ch; } }
+@media (max-width: 600px) { .culture-support-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 36px; } .culture-feature-photo img { aspect-ratio: 4 / 3; } .culture-story-card > img { height: 250px; } .culture-editorial .culture-editorial-heading { margin-bottom: 30px; } }

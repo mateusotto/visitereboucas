@@ -1,4 +1,5 @@
-import { ArrowUpRight, AtSign } from "lucide-react";
+import useCurrentMonth from "../hooks/useCurrentMonth";
+import { ArrowUpRight, AtSign, Flame } from "lucide-react";
 import { useRef } from "react";
 import CarouselNavigation from "./CarouselNavigation";
 import { destinations, type Destination } from "../data/destinations";
@@ -27,6 +28,7 @@ export default function QuickPlaces({
 }: {
   onSelect: (destination: Destination) => void;
 }) {
+  const month = useCurrentMonth();
   const trackRef = useRef<HTMLUListElement>(null);
   const places = quickPlaces
     .map(({ id, highlights }) => ({
@@ -43,7 +45,8 @@ export default function QuickPlaces({
   return (
     <div className="quick-places">
       <p className="quick-places-title" id="quick-places-title">
-        Nossos destaques em Rebouças.
+        <Flame size={21} strokeWidth={1.7} aria-hidden="true" />
+        <span>Destinos mais procurados no mês de {month}</span>
       </p>
       <CarouselNavigation trackRef={trackRef} trackId="quick-places-track" label="Navegar pelos destaques de Rebouças" previousLabel="Destaques anteriores" nextLabel="Próximos destaques" />
       <ul id="quick-places-track" ref={trackRef} aria-labelledby="quick-places-title">

@@ -1,0 +1,20 @@
+.section-places-action { margin-top: 36px; }
+.section-places-toggle.btn { border-radius: 0; min-height: 48px; }
+.section-places-toggle svg { flex-shrink: 0; }
+.section-places-region { scroll-margin-top: 110px; }
+.section-places-panel { overflow: hidden; }
+.section-places-content { padding-top: 64px; }
+.section-places-content > h3 { font-size: clamp(24px, 3vw, 36px); margin-bottom: 28px; }
+.section-places-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; }
+.section-places-item { min-width: 0; }
+.section-places-bottom { margin-top: 36px; }
+.section-places-grid .food-attributes { margin-top: 12px; }
+.section-places-grid .food-attribute-tooltip { left: 0; right: auto; }
+@media (max-width: 1119px) {
+  .section-places-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .section-places-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .section-places-content { padding-top: 44px; }
+  .section-places-toggle.btn { width: 100%; justify-content: center; }
+}
